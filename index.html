@@ -1,93 +1,480 @@
 <!DOCTYPE html>
-<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>收藏紀錄 · The Collection</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Collection · 收藏紀錄 — 溫潤策展藝廊</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0d0c0a;--panel:#171511;--panel2:#1e1b16;--line:#2c2820;--gold:#c9a45c;--gold2:#e8cf96;--text:#f2ead9;--muted:#a89c86;--serif:"Noto Serif TC","Songti TC",serif;--sans:"Noto Sans TC",-apple-system,sans-serif}
-*{box-sizing:border-box}body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--text);height:100vh;display:flex;flex-direction:column;overflow:hidden}
-header{display:flex;align-items:center;gap:22px;padding:12px 20px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#1c1913,#12100c);flex-wrap:wrap}
-header h1{font-family:var(--serif);font-size:24px;margin:0;letter-spacing:.12em;white-space:nowrap}
-header h1 small{display:block;font-size:10px;letter-spacing:.5em;color:var(--gold);font-family:var(--sans);font-weight:500}
-.stats{display:flex;gap:26px;margin-left:auto;flex-wrap:wrap}
-.stat{text-align:center}.stat b{font-family:var(--serif);color:var(--gold2);font-size:20px;display:block;line-height:1.1}.stat span{color:var(--muted);font-size:11px;letter-spacing:.18em}
-.btn{padding:8px 16px;border:1px solid var(--gold);border-radius:999px;background:transparent;color:var(--gold2);cursor:pointer;font-family:var(--sans);font-size:13px}
-.btn:hover{background:var(--gold);color:#171410}.btn.ghost{border-color:var(--line);color:var(--muted)}
-.layout{flex:1;display:grid;grid-template-columns:264px minmax(0,1fr) 392px;min-height:0}
-aside,main,section.detail{overflow-y:auto;min-height:0}
-aside{border-right:1px solid var(--line);background:var(--panel);padding:16px 14px 40px}
-section.detail{border-left:1px solid var(--line);background:var(--panel);padding:0 0 40px}
-main{padding:14px 18px 50px;background:radial-gradient(900px 400px at 50% -120px,#241e12,var(--bg) 65%)}
-h3.sec{font-size:12px;letter-spacing:.3em;color:var(--gold);margin:22px 4px 10px;font-weight:500}
-h3.sec:first-child{margin-top:2px}
-.tree{list-style:none;margin:0;padding:0}
-.tree li{padding:7px 10px;border-radius:9px;cursor:pointer;display:flex;justify-content:space-between;gap:8px;font-size:14px;color:#d8cfba}
-.tree li:hover{background:var(--panel2)}.tree li.on{background:rgba(201,164,92,.16);color:var(--gold2)}
-.tree li .n{color:var(--muted);font-size:12px}
-select,input[type=search],input[type=text],input[type=number],input[type=date],textarea{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);font-family:var(--sans);font-size:14px;outline:none}
-select:focus,input:focus,textarea:focus{border-color:var(--gold)}
-.cloud{display:flex;flex-wrap:wrap;gap:6px}
-.chip{padding:4px 11px;border:1px solid var(--line);border-radius:999px;font-size:12.5px;cursor:pointer;color:#d8cfba;background:var(--panel2)}
-.chip:hover{border-color:var(--gold)}.chip.on{background:var(--gold);color:#171410;border-color:var(--gold);font-weight:700}
-.chip .x{margin-left:5px;opacity:.7}
-.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
-.toolbar input[type=search]{flex:1;min-width:150px;width:auto}
-.toolbar select{width:auto}
-.seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
-.seg button{padding:8px 16px;background:transparent;border:0;color:var(--muted);cursor:pointer;font-family:var(--sans);font-size:13.5px}
-.seg button.on{background:var(--gold);color:#171410;font-weight:700}
-.count{color:var(--muted);font-size:13px}
-.rows{display:flex;flex-direction:column;gap:8px}
-.row{display:flex;gap:14px;align-items:center;background:linear-gradient(170deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:9px 14px 9px 9px;cursor:pointer}
-.row:hover{border-color:rgba(201,164,92,.6)}.row.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
-.row .ph{background:#fff;border-radius:9px;width:104px;height:62px;flex:none;display:flex;align-items:center;justify-content:center;padding:5px}
-.row img{max-width:100%;max-height:100%;object-fit:contain}
-.row .nm{font-family:var(--serif);font-weight:700;font-size:15.5px;line-height:1.4}
-.row .mt{color:var(--muted);font-size:12.5px;margin-top:3px}
-.row .pr{margin-left:auto;color:var(--gold2);font-weight:700;white-space:nowrap}
-.row .pr.none{color:var(--muted);font-weight:400;font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:15px}
-.card{background:linear-gradient(170deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer}
-.card:hover{border-color:rgba(201,164,92,.65)}.card.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
-.card .ph{background:#fff;padding:12px}.card img{width:100%;height:158px;object-fit:contain;display:block}
-.card .bd{padding:13px 15px 15px}
-.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
-.tags .chip{font-size:11.5px;padding:2px 9px;cursor:default}
-.d-ph{background:#fff;padding:20px}.d-ph img{width:100%;max-height:340px;object-fit:contain;display:block}
-.d-bd{padding:20px 22px}
-.d-bd h2{font-family:var(--serif);margin:0 0 6px;font-size:22px;line-height:1.45}
-.d-price{color:var(--gold2);font-size:21px;font-weight:700;margin:10px 0}
-.kv{display:grid;grid-template-columns:74px 1fr;gap:7px 12px;font-size:14px;line-height:1.6;margin:14px 0}
-.kv dt{color:var(--muted)}.kv dd{margin:0;color:#e6dcc4;word-break:break-word}
-.addtag{display:flex;gap:7px;margin-top:10px}.addtag input{flex:1}
-details.edit{margin-top:20px;border-top:1px solid var(--line);padding-top:14px}
-details.edit summary{cursor:pointer;color:var(--gold2);font-size:14px;letter-spacing:.1em}
-.f{margin-top:12px}.f label{font-size:12px;color:var(--muted);letter-spacing:.15em;display:block;margin-bottom:5px}
-.empty{color:var(--muted);text-align:center;padding:60px 10px;font-family:var(--serif);font-size:18px;line-height:1.9}
-.hint{color:var(--muted);font-size:12px;margin-top:8px;line-height:1.7}
-@media(max-width:1180px){.layout{grid-template-columns:216px minmax(0,1fr) 320px}.stats{gap:16px}}
-@media(max-width:900px){.layout{grid-template-columns:200px minmax(0,1fr)}section.detail{position:fixed;top:0;right:0;bottom:0;width:min(420px,92vw);z-index:50;transform:translateX(105%);transition:transform .3s;box-shadow:-20px 0 60px rgba(0,0,0,.6)}section.detail.open{transform:none}.d-close{display:block!important}}
-.d-close{display:none;margin:14px 18px 0}
-</style></head><body>
-<header>
-<h1><small>THE COLLECTION</small>收藏紀錄</h1>
-<div class="stats" id="stats"></div>
-<button class="btn ghost" id="resetBtn">清除本機修改</button>
-<button class="btn" id="exportBtn">匯出 JSON</button>
+:root{
+  --linen:#F3EFE8;
+  --paper:#FAF8F4;
+  --stone:#EAE4D9;
+  --stone-deep:#DFD7CA;
+  --white:#FFFFFF;
+  --ink:#221F1B;
+  --ink-soft:#4A443C;
+  --muted:#786E62;
+  --clay:#8A7B6A;
+  --clay-dark:#655849;
+  --line:#D8D1C6;
+  --line-soft:#E4DED3;
+  --serif-en:"Cormorant Garamond","Noto Serif TC",serif;
+  --serif:"Noto Serif TC","Cormorant Garamond","Songti TC",serif;
+  --sans:"Noto Sans TC","Plus Jakarta Sans",-apple-system,sans-serif;
+  --mono:"IBM Plex Mono","Noto Sans TC",monospace;
+  --max:1320px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--linen);
+  color:var(--ink);
+  font-family:var(--sans);
+  font-weight:400;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+img{display:block;max-width:100%}
+button,input,select,textarea{font-family:inherit;color:inherit}
+
+/* Header */
+.site-header{
+  position:sticky;top:0;z-index:40;
+  background:rgba(243,239,232,.9);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{
+  max-width:var(--max);margin:0 auto;
+  padding:18px 36px;
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+}
+.brand{
+  display:flex;flex-direction:column;gap:2px;
+  background:none;border:0;padding:0;cursor:pointer;text-align:left;
+}
+.brand-en{
+  font-family:var(--mono);font-size:10px;letter-spacing:.38em;
+  text-transform:uppercase;color:var(--clay);
+}
+.brand-zh{
+  font-family:var(--serif);font-size:20px;font-weight:500;letter-spacing:.14em;
+  color:var(--ink);
+}
+.nav{display:flex;align-items:center;gap:28px}
+.nav button{
+  background:none;border:0;padding:6px 0;cursor:pointer;
+  font-size:13px;letter-spacing:.16em;color:var(--muted);
+  position:relative;transition:color .2s;
+}
+.nav button:hover{color:var(--ink)}
+.nav button.active{color:var(--ink);font-weight:500}
+.nav button.active::after{
+  content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--ink);
+}
+.header-actions{display:flex;align-items:center;gap:12px}
+.btn-quiet{
+  background:transparent;border:1px solid var(--line);border-radius:999px;
+  padding:7px 16px;font-size:12px;letter-spacing:.1em;color:var(--ink-soft);
+  cursor:pointer;transition:all .2s;white-space:nowrap;
+}
+.btn-quiet:hover{border-color:var(--ink);color:var(--ink)}
+.btn-ink{
+  background:var(--ink);border:1px solid var(--ink);border-radius:999px;
+  padding:7px 18px;font-size:12px;letter-spacing:.1em;color:var(--paper);
+  cursor:pointer;transition:opacity .2s;white-space:nowrap;
+}
+.btn-ink:hover{opacity:.86}
+
+/* Layout shell */
+.wrap{max-width:var(--max);margin:0 auto;padding:0 36px}
+.view{display:none}
+.view.active{display:block}
+.loading-state{
+  padding:120px 24px;text-align:center;
+  font-family:var(--serif);font-size:18px;color:var(--muted);letter-spacing:.12em;
+}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--clay)}
+.eyebrow{
+  font-family:var(--mono);font-size:11px;letter-spacing:.26em;
+  text-transform:uppercase;color:var(--clay);margin-bottom:14px;display:block;
+}
+
+/* Home / Exhibition */
+.hero{
+  display:grid;grid-template-columns:1.08fr .92fr;gap:64px;
+  align-items:center;padding:72px 0 84px;
+  border-bottom:1px solid var(--line);
+}
+.hero-copy h1{
+  font-family:var(--serif);font-size:clamp(34px,4.2vw,52px);
+  font-weight:500;line-height:1.28;letter-spacing:.04em;margin:0 0 22px;
+}
+.hero-copy p{
+  font-size:15px;line-height:1.95;color:var(--ink-soft);
+  max-width:480px;margin:0 0 34px;font-weight:300;
+}
+.hero-meta{
+  display:grid;grid-template-columns:repeat(4,auto);gap:32px;
+  justify-content:start;padding-top:28px;border-top:1px solid var(--line);
+  margin-bottom:32px;
+}
+.hero-stat b{
+  display:block;font-family:var(--serif-en);font-size:28px;font-weight:500;
+  line-height:1.1;color:var(--ink);
+}
+.hero-stat span{
+  display:block;font-size:11px;letter-spacing:.16em;color:var(--muted);margin-top:6px;
+}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
+.hero-figure{cursor:pointer}
+.specimen-frame{
+  background:var(--white);
+  border:1px solid var(--line-soft);
+  padding:42px 34px;
+  aspect-ratio:4/3;
+  display:flex;align-items:center;justify-content:center;
+  transition:border-color .35s,transform .45s cubic-bezier(.22,1,.36,1);
+}
+.specimen-frame img{
+  width:100%;height:100%;object-fit:contain;
+  transition:transform .55s cubic-bezier(.22,1,.36,1);
+}
+.hero-figure:hover .specimen-frame,
+.card:hover .card-frame,
+.spread-fig:hover .specimen-frame{
+  border-color:var(--clay);
+}
+.hero-figure:hover .specimen-frame img,
+.card:hover .card-frame img,
+.spread-fig:hover .specimen-frame img{
+  transform:scale(1.03);
+}
+.fig-caption{
+  display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+  margin-top:12px;padding-top:10px;border-top:1px solid var(--line-soft);
+  font-size:12.5px;color:var(--muted);
+}
+.fig-caption .t{font-family:var(--serif);color:var(--ink);font-size:14px}
+
+/* Thematic Rooms */
+.section-head{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:24px;
+  margin:84px 0 36px;padding-bottom:18px;border-bottom:1px solid var(--line);
+}
+.section-head h2{
+  font-family:var(--serif);font-size:28px;font-weight:500;margin:0;letter-spacing:.08em;
+}
+.rooms-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:28px;
+}
+.room-card{
+  background:var(--paper);border:1px solid var(--line);
+  padding:28px 26px 26px;cursor:pointer;
+  display:flex;flex-direction:column;gap:18px;
+  transition:border-color .25s,transform .35s cubic-bezier(.22,1,.36,1);
+}
+.room-card:hover{border-color:var(--ink);transform:translateY(-3px)}
+.room-card .room-img{
+  background:var(--white);aspect-ratio:16/10;padding:18px;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--line-soft);
+}
+.room-card .room-img img{max-height:100%;object-fit:contain}
+.room-card h3{font-family:var(--serif);font-size:21px;font-weight:500;margin:0}
+.room-card p{margin:0;font-size:13.5px;line-height:1.8;color:var(--muted);font-weight:300}
+.room-card .room-foot{
+  margin-top:auto;padding-top:14px;border-top:1px solid var(--line-soft);
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:12px;color:var(--clay-dark);letter-spacing:.12em;
+}
+
+/* Staggered Editorial Spreads */
+.spreads{padding:16px 0 96px;display:flex;flex-direction:column;gap:88px}
+.spread{
+  display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center;
+}
+.spread.reverse{grid-template-columns:.9fr 1.1fr}
+.spread.reverse .spread-fig{order:2}
+.spread-fig{cursor:pointer}
+.spread-copy h3{
+  font-family:var(--serif);font-size:28px;font-weight:500;line-height:1.35;margin:0 0 14px;
+}
+.spread-copy .price{
+  font-family:var(--serif-en);font-size:22px;color:var(--clay-dark);margin-bottom:20px;
+}
+.spread-copy p{
+  font-size:14.5px;line-height:1.95;color:var(--ink-soft);margin:0 0 26px;font-weight:300;
+}
+
+/* Archive View */
+.archive-head{
+  padding:56px 0 28px;border-bottom:1px solid var(--line);
+}
+.archive-head-top{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;
+}
+.archive-head h1{
+  font-family:var(--serif);font-size:34px;font-weight:500;margin:0;letter-spacing:.08em;
+}
+.archive-summary{
+  font-size:13px;color:var(--muted);letter-spacing:.08em;
+}
+.filter-bar{
+  padding:22px 0;border-bottom:1px solid var(--line);
+  display:flex;flex-direction:column;gap:16px;
+}
+.cat-pills{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pill{
+  background:transparent;border:1px solid var(--line);border-radius:999px;
+  padding:6px 16px;font-size:12.5px;color:var(--ink-soft);cursor:pointer;
+  transition:all .2s;letter-spacing:.06em;
+}
+.pill:hover{border-color:var(--ink);color:var(--ink)}
+.pill.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.controls-row{
+  display:flex;gap:12px;align-items:center;flex-wrap:wrap;
+}
+.ctrl{
+  background:var(--paper);border:1px solid var(--line);border-radius:999px;
+  padding:8px 16px;font-size:13px;outline:none;transition:border-color .2s;
+}
+.ctrl:focus{border-color:var(--ink)}
+.ctrl-search{flex:1;min-width:220px}
+.view-switch{
+  display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;
+  background:var(--paper);
+}
+.view-switch button{
+  border:0;background:transparent;padding:7px 16px;font-size:12.5px;
+  color:var(--muted);cursor:pointer;letter-spacing:.08em;
+}
+.view-switch button.on{background:var(--ink);color:var(--paper)}
+.archive-count{
+  font-family:var(--mono);font-size:11.5px;color:var(--clay);letter-spacing:.12em;
+}
+.gallery-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:36px 28px;
+  padding:40px 0 96px;
+}
+.card{cursor:pointer;display:flex;flex-direction:column}
+.card-frame{
+  background:var(--white);border:1px solid var(--line-soft);
+  aspect-ratio:4/3;padding:28px 24px;
+  display:flex;align-items:center;justify-content:center;
+  transition:border-color .3s;
+}
+.card-frame img{
+  max-width:100%;max-height:100%;object-fit:contain;
+  transition:transform .45s cubic-bezier(.22,1,.36,1);
+}
+.card-meta{
+  padding-top:12px;border-top:1px solid var(--line-soft);margin-top:10px;
+  display:flex;flex-direction:column;gap:5px;
+}
+.card-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card-title{
+  font-family:var(--serif);font-size:16px;font-weight:500;line-height:1.45;color:var(--ink);
+}
+.card-sub{
+  display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+  font-size:12.5px;color:var(--muted);
+}
+.card-price{font-family:var(--serif-en);font-size:15px;color:var(--clay-dark);white-space:nowrap}
+
+/* Index List */
+.index-list{padding:20px 0 96px}
+.index-row{
+  display:grid;grid-template-columns:76px 96px 1fr 140px 120px 120px;
+  gap:20px;align-items:center;padding:16px 8px;
+  border-bottom:1px solid var(--line);cursor:pointer;transition:background .2s;
+}
+.index-row:hover{background:rgba(255,255,255,.45)}
+.index-thumb{
+  width:96px;height:56px;background:var(--white);border:1px solid var(--line-soft);
+  display:flex;align-items:center;justify-content:center;padding:4px;
+}
+.index-thumb img{max-width:100%;max-height:100%;object-fit:contain}
+.index-name{font-family:var(--serif);font-size:15.5px;font-weight:500}
+.index-muted{font-size:12.5px;color:var(--muted)}
+.index-price{font-family:var(--serif-en);font-size:16px;color:var(--ink);text-align:right}
+
+/* Monograph Detail View */
+.mono-top{
+  padding:32px 0 20px;display:flex;justify-content:space-between;align-items:center;gap:16px;
+}
+.back-link{
+  background:none;border:0;padding:0;cursor:pointer;
+  font-size:13px;color:var(--muted);letter-spacing:.12em;transition:color .2s;
+}
+.back-link:hover{color:var(--ink)}
+.pager{display:flex;gap:10px}
+.monograph{
+  display:grid;grid-template-columns:1.12fr .88fr;gap:64px;
+  align-items:start;padding:16px 0 72px;border-bottom:1px solid var(--line);
+}
+.mono-photo{
+  background:var(--white);border:1px solid var(--line-soft);
+  padding:48px 40px;aspect-ratio:4/3;
+  display:flex;align-items:center;justify-content:center;
+}
+.mono-photo img{max-width:100%;max-height:100%;object-fit:contain}
+.mono-info h1{
+  font-family:var(--serif);font-size:clamp(26px,3vw,36px);
+  font-weight:500;line-height:1.35;margin:0 0 12px;
+}
+.mono-price{
+  font-family:var(--serif-en);font-size:26px;color:var(--clay-dark);margin-bottom:28px;
+}
+.kv{margin:0 0 28px;border-top:1px solid var(--line)}
+.kv-row{
+  display:grid;grid-template-columns:92px 1fr;gap:16px;
+  padding:13px 0;border-bottom:1px solid var(--line-soft);font-size:14px;line-height:1.65;
+}
+.kv-row dt{color:var(--muted);font-size:12.5px;letter-spacing:.12em}
+.kv-row dd{margin:0;color:var(--ink);word-break:break-word}
+.tag-wrap{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tag{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 12px;border-radius:999px;font-size:12px;
+  background:var(--stone);color:var(--clay-dark);border:1px solid var(--line);
+}
+.tag button{
+  background:none;border:0;padding:0;cursor:pointer;font-size:11px;color:var(--muted);
+}
+.tag-add{display:flex;gap:8px;margin-bottom:24px}
+.tag-add input{flex:1}
+details.edit-box{
+  border-top:1px solid var(--line);padding-top:16px;margin-top:8px;
+}
+details.edit-box summary{
+  cursor:pointer;font-size:13px;letter-spacing:.12em;color:var(--ink-soft);
+}
+.field{margin-top:12px}
+.field label{
+  display:block;font-size:11.5px;letter-spacing:.14em;color:var(--muted);margin-bottom:5px;
+}
+.field input,.field textarea{
+  width:100%;padding:9px 14px;border:1px solid var(--line);border-radius:8px;
+  background:var(--paper);font-size:14px;outline:none;
+}
+.field input:focus,.field textarea:focus{border-color:var(--ink)}
+.related{padding:56px 0 96px}
+.related h2{
+  font-family:var(--serif);font-size:22px;font-weight:500;margin:0 0 28px;letter-spacing:.08em;
+}
+.related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+
+/* Footer */
+.site-footer{
+  border-top:1px solid var(--line);padding:36px 0 48px;
+  font-size:12.5px;color:var(--muted);
+}
+.footer-inner{
+  max-width:var(--max);margin:0 auto;padding:0 36px;
+  display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+}
+
+.empty-state{
+  padding:80px 16px;text-align:center;font-family:var(--serif);
+  font-size:18px;color:var(--muted);grid-column:1/-1;
+}
+
+@media(max-width:1024px){
+  .hero,.spread,.monograph{grid-template-columns:1fr;gap:36px}
+  .spread.reverse .spread-fig{order:0}
+  .gallery-grid,.rooms-grid,.related-grid{grid-template-columns:repeat(2,1fr)}
+  .index-row{grid-template-columns:64px 80px 1fr 110px}
+  .index-hide-md{display:none}
+}
+@media(max-width:680px){
+  .header-inner,.wrap,.footer-inner{padding-left:20px;padding-right:20px}
+  .header-inner{flex-wrap:wrap;gap:12px}
+  .header-actions{display:none}
+  .nav{gap:20px}
+  .hero{padding:40px 0 56px}
+  .hero-meta{grid-template-columns:repeat(2,1fr);gap:20px}
+  .gallery-grid,.rooms-grid,.related-grid{grid-template-columns:1fr;gap:24px}
+  .index-row{grid-template-columns:72px 1fr 96px;gap:12px}
+  .index-hide-sm{display:none}
+  .mono-photo{padding:24px}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="header-inner">
+    <button class="brand" onclick="goView('home')">
+      <span class="brand-en">The Collection</span>
+      <span class="brand-zh">收藏紀錄</span>
+    </button>
+    <nav class="nav">
+      <button id="navHome" class="active" onclick="goView('home')">策展主展廳</button>
+      <button id="navArchive" onclick="goView('archive')">全部典藏</button>
+      <button id="navDetail" onclick="openCurrentDetail()">單品展間</button>
+    </nav>
+    <div class="header-actions">
+      <button class="btn-quiet" id="resetBtn">清除暫存</button>
+      <button class="btn-ink" id="exportBtn">匯出 JSON</button>
+    </div>
+  </div>
 </header>
-<div class="layout">
-<aside id="left"></aside>
-<main>
-<div class="toolbar">
-<input type="search" id="q" placeholder="搜尋名稱／型號／規格／標籤">
-<select id="sort"><option value="brand">品牌排序</option><option value="new">最新入手</option><option value="old">最早入手</option><option value="high">價格高→低</option><option value="low">價格低→高</option><option value="name">名稱</option></select>
-<div class="seg"><button id="vList" class="on">列表</button><button id="vCard">卡片</button></div>
-<span class="count" id="count"></span>
-</div>
-<div id="list"><div class="empty">載入中…</div></div>
-<p class="hint">鍵盤 ↑ ↓ 切換收藏 · 編輯與標籤修改先存在本機，匯出 JSON 後交給 Mica 同步</p>
+
+<main class="wrap">
+  <div id="loading" class="loading-state">正在佈置展廳與載入 61 件典藏圖錄…</div>
+
+  <!-- VIEW 1: HOME / EXHIBITION -->
+  <section id="viewHome" class="view"></section>
+
+  <!-- VIEW 2: ARCHIVE -->
+  <section id="viewArchive" class="view">
+    <div class="archive-head">
+      <span class="eyebrow">Archive · Permanent Collection</span>
+      <div class="archive-head-top">
+        <h1>全部典藏</h1>
+        <div class="archive-summary" id="archiveSummary"></div>
+      </div>
+    </div>
+    <div class="filter-bar">
+      <div class="cat-pills" id="catPills"></div>
+      <div class="controls-row">
+        <input type="search" class="ctrl ctrl-search" id="searchInput" placeholder="搜尋品名、品牌、型號、筆尖規格或標籤…">
+        <select class="ctrl" id="brandSelect"></select>
+        <select class="ctrl" id="yearSelect"></select>
+        <select class="ctrl" id="sortSelect">
+          <option value="brand">品牌排序</option>
+          <option value="high">價格高 → 低</option>
+          <option value="low">價格低 → 高</option>
+          <option value="new">最新入手</option>
+          <option value="old">最早入手</option>
+          <option value="name">名稱排序</option>
+        </select>
+        <div class="view-switch">
+          <button id="swGrid" class="on" onclick="setLayout('grid')">展台網格</button>
+          <button id="swList" onclick="setLayout('list')">索引清單</button>
+        </div>
+        <span class="archive-count" id="archiveCount"></span>
+      </div>
+    </div>
+    <div id="archiveBody"></div>
+  </section>
+
+  <!-- VIEW 3: MONOGRAPH DETAIL -->
+  <section id="viewDetail" class="view"></section>
 </main>
-<section class="detail" id="detail"></section>
-</div>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span>The Collection · 收藏紀錄 — 溫潤策展雜誌版</span>
+    <span>鍵盤 ← / → 可於單品展間前後翻閱 · 編輯暫存於本機瀏覽器</span>
+  </div>
+</footer>
+
 <script src="js/images-001.js"></script>
 <script src="js/images-002.js"></script>
 <script src="js/images-003.js"></script>
@@ -205,107 +592,387 @@ details.edit summary{cursor:pointer;color:var(--gold2);font-size:14px;letter-spa
 <script src="js/images-115.js"></script>
 <script src="js/images-116.js"></script>
 <script src="js/images-117.js"></script>
+
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=b=>String(b||'').replace(/^PILOT\s*百樂/i,'Pilot').trim();
 const money=n=>n==null?'價格待填':'NT$ '+Number(n).toLocaleString();
-const __IMG_MAP__={};(window.__IMG_PARTS__||[]).forEach(([id,p])=>{__IMG_MAP__[id]=(__IMG_MAP__[id]||'')+p});
+const fig=n=>'FIG. '+String(n).padStart(2,'0');
+const __IMG_MAP__={};
+(window.__IMG_PARTS__||[]).forEach(([id,p])=>{__IMG_MAP__[id]=(__IMG_MAP__[id]||'')+p});
 const imgSrc=i=>'data:image/jpeg;base64,'+(__IMG_MAP__[i.id]||'');
-let base=[],items=[],selId=null,view='list';
-const F={brand:'',cat:'',price:'',year:'',pending:false,tags:new Set()};
+
 const LS='collection-overrides-v1';
+let base=[],items=[],currentView='home',selId=null,archiveLayout='grid';
+const F={cat:'',brand:'',year:'',room:'',q:'',sort:'brand'};
+
 const overrides=()=>{try{return JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){return{}}};
-function applyOverrides(){const o=overrides();items=base.map(i=>({...i,...(o[i.id]||{})}))}
-fetch('data.json').then(r=>r.json()).then(d=>{base=d.items;applyOverrides();renderAll()});
-function pending(i){return i.price==null||!i.acquiredDate}
-function filtered(){const q=$('q').value.trim().toLowerCase();
- let a=items.filter(i=>(!F.brand||norm(i.brand)==F.brand)&&(!F.cat||i.category==F.cat)
-  &&(!F.year||(i.acquiredDate||'').startsWith(F.year))
-  &&(!F.pending||pending(i))
-  &&(!F.price||(i.price!=null&&i.price>=+F.price.split('-')[0]&&i.price<+F.price.split('-')[1]))
-  &&[...F.tags].every(t=>(i.tags||[]).includes(t))
-  &&(!q||JSON.stringify(i).toLowerCase().includes(q)));
- const s=$('sort').value;
- a.sort((x,y)=>s=='high'?(y.price||0)-(x.price||0):s=='low'?(x.price??1e12)-(y.price??1e12):s=='new'?(y.acquiredDate||'').localeCompare(x.acquiredDate||''):s=='old'?(x.acquiredDate||'9999').localeCompare(y.acquiredDate||'9999'):s=='name'?x.name.localeCompare(y.name,'zh-Hant'):norm(x.brand).localeCompare(norm(y.brand))||x.name.localeCompare(y.name,'zh-Hant'));
- return a}
-function renderStats(){const total=items.reduce((s,i)=>s+(i.price||0),0);
- $('stats').innerHTML=[[items.length,'件收藏'],[new Set(items.map(i=>norm(i.brand))).size,'個品牌'],[items.filter(i=>i.category=='鋼筆').length,'支鋼筆'],[items.filter(pending).length,'件待補'],'NT$ '+total.toLocaleString()].map((v,ix)=>`<div class="stat"><b>${Array.isArray(v)?v[0]:v}</b><span>${Array.isArray(v)?v[1]:'已填總額'}</span></div>`).join('')}
-function renderLeft(){
- const brands={};items.forEach(i=>brands[norm(i.brand)]=(brands[norm(i.brand)]||0)+1);
- const cats={};items.forEach(i=>cats[i.category]=(cats[i.category]||0)+1);
- const years=[...new Set(items.map(i=>(i.acquiredDate||'').slice(0,4)).filter(Boolean))].sort().reverse();
- const tagCount={};items.forEach(i=>(i.tags||[]).forEach(t=>tagCount[t]=(tagCount[t]||0)+1));
- const cloud=Object.entries(tagCount).filter(([t])=>!brands[t]&&!cats[t]).sort((a,b)=>b[1]-a[1]);
- $('left').innerHTML=`
- <h3 class="sec">品牌</h3><ul class="tree"><li class="${!F.brand?'on':''}" onclick="setF('brand','')">全部品牌<span class="n">${items.length}</span></li>
- ${Object.entries(brands).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([b,n])=>`<li class="${F.brand==b?'on':''}" onclick="setF('brand','${esc(b)}')">${esc(b)}<span class="n">${n}</span></li>`).join('')}</ul>
- <h3 class="sec">種類</h3><ul class="tree"><li class="${!F.cat?'on':''}" onclick="setF('cat','')">全部種類<span class="n">${items.length}</span></li>
- ${Object.entries(cats).map(([c,n])=>`<li class="${F.cat==c?'on':''}" onclick="setF('cat','${esc(c)}')">${esc(c)}<span class="n">${n}</span></li>`).join('')}</ul>
- <h3 class="sec">價格區間</h3><select onchange="setF('price',this.value)">
- ${[['','全部價格'],['0-1000','NT$ 1,000 以下'],['1000-5000','NT$ 1,000–5,000'],['5000-10000','NT$ 5,000–10,000'],['10000-999999','NT$ 10,000 以上']].map(([v,l])=>`<option value="${v}" ${F.price==v?'selected':''}>${l}</option>`).join('')}</select>
- <h3 class="sec">入手年份</h3><select onchange="setF('year',this.value)"><option value="">全部年份</option>
- ${years.map(y=>`<option ${F.year==y?'selected':''}>${y}</option>`).join('')}</select>
- <h3 class="sec">待補資料</h3><ul class="tree"><li class="${F.pending?'on':''}" onclick="F.pending=!F.pending;renderAll()">價格／日期待補<span class="n">${items.filter(pending).length}</span></li></ul>
- <h3 class="sec">標籤（多選交集）</h3><div class="cloud">
- ${cloud.map(([t,n])=>`<span class="chip ${F.tags.has(t)?'on':''}" onclick="toggleTag('${esc(t)}')">#${esc(t)} ${n}</span>`).join('')}</div>
- ${F.tags.size?`<p class="hint"><a href="#" style="color:var(--gold2)" onclick="F.tags.clear();renderAll();return false">清除標籤篩選</a></p>`:''}`}
-function setF(k,v){F[k]=v;renderAll()}
-function toggleTag(t){F.tags.has(t)?F.tags.delete(t):F.tags.add(t);renderAll()}
-function rowHtml(i){return `<article class="row ${i.id==selId?'sel':''}" data-id="${i.id}" onclick="select(${i.id})">
- <div class="ph"><img loading="lazy" src="${imgSrc(i)}" alt=""></div>
- <div><div class="nm">${esc(i.name)}</div><div class="mt">${esc(norm(i.brand))} · ${esc(i.category)}${i.acquiredDate?' · '+i.acquiredDate:''}</div>
- <div class="tags">${(i.tags||[]).slice(2,7).map(t=>`<span class="chip">#${esc(t)}</span>`).join('')}</div></div>
- <div class="pr${i.price==null?' none':''}">${money(i.price)}</div></article>`}
-function cardHtml(i){return `<article class="card ${i.id==selId?'sel':''}" data-id="${i.id}" onclick="select(${i.id})">
- <div class="ph"><img loading="lazy" src="${imgSrc(i)}" alt=""></div><div class="bd">
- <div class="nm" style="font-family:var(--serif);font-weight:700">${esc(i.name)}</div>
- <div class="mt" style="color:var(--muted);font-size:12.5px;margin-top:4px">${esc(norm(i.brand))} · ${esc(i.category)}</div>
- <div style="color:var(--gold2);font-weight:700;margin-top:8px">${money(i.price)}</div></div></article>`}
-function renderList(){const a=filtered();
- $('count').textContent=a.length+' 件';
- $('list').innerHTML=a.length?(view=='list'?`<div class="rows">${a.map(rowHtml).join('')}</div>`:`<div class="grid">${a.map(cardHtml).join('')}</div>`):'<div class="empty">沒有符合的收藏</div>';
- if(selId&&!a.some(i=>i.id==selId)&&a.length)selId=a[0].id;
- if(!selId&&a.length)selId=a[0].id;
- document.querySelectorAll('[data-id]').forEach(el=>el.classList.toggle('sel',+el.dataset.id==selId))}
-function renderDetail(){const i=items.find(x=>x.id==selId);
- if(!i){$('detail').innerHTML='<div class="empty">選一件收藏<br>看詳情</div>';return}
- $('detail').innerHTML=`<button class="btn ghost d-close" onclick="document.getElementById('detail').classList.remove('open')">← 返回列表</button>
- <div class="d-ph"><img src="${imgSrc(i)}" alt=""></div><div class="d-bd">
- <h2>${esc(i.name)}</h2><div class="d-price">${money(i.price)}</div>
- <dl class="kv"><dt>品牌</dt><dd>${esc(norm(i.brand))}</dd><dt>種類</dt><dd>${esc(i.category)}</dd>
- ${i.model?`<dt>型號</dt><dd>${esc(i.model)}</dd>`:''}
- <dt>入手日期</dt><dd>${i.acquiredDate||'待補'}</dd>
- ${i.specs?`<dt>規格</dt><dd>${esc(i.specs)}</dd>`:''}
- ${i.note?`<dt>備註</dt><dd>${esc(i.note)}</dd>`:''}</dl>
- <h3 class="sec">標籤</h3><div class="cloud" id="dTags">
- ${(i.tags||[]).map(t=>`<span class="chip on">#${esc(t)}<span class="x" title="移除" onclick="removeTag('${esc(t)}')">✕</span></span>`).join('')}</div>
- <div class="addtag"><input type="text" id="newTag" placeholder="新增標籤，Enter 加入" onkeydown="if(event.key=='Enter')addTag()"><button class="btn" onclick="addTag()">加入</button></div>
- <details class="edit"><summary>✎ 編輯欄位（本機暫存）</summary>
- ${[['name','名稱','text'],['brand','品牌','text'],['model','型號','text'],['price','入手價 NT$','number'],['acquiredDate','入手日期','date']].map(([k,l,t])=>`<div class="f"><label>${l}</label><input type="${t}" id="e_${k}" value="${esc(i[k]??'')}"></div>`).join('')}
- <div class="f"><label>規格</label><textarea id="e_specs" rows="3">${esc(i.specs||'')}</textarea></div>
- <div class="f"><label>備註</label><textarea id="e_note" rows="2">${esc(i.note||'')}</textarea></div>
- <div class="f"><button class="btn" onclick="saveEdit()">儲存到本機</button></div>
- <p class="hint">儲存後按上方「匯出 JSON」，把檔案交給 Mica 同步回收藏紀錄。</p></details></div>`}
-function saveOverride(id,patch){const o=overrides();o[id]={...(o[id]||{}),...patch};localStorage.setItem(LS,JSON.stringify(o));applyOverrides();renderAll()}
-function addTag(){const v=$('newTag').value.trim().replace(/^#/,'');if(!v)return;const i=items.find(x=>x.id==selId);
- if(!(i.tags||[]).includes(v))saveOverride(selId,{tags:[...(i.tags||[]),v]})}
-function removeTag(t){const i=items.find(x=>x.id==selId);saveOverride(selId,{tags:(i.tags||[]).filter(x=>x!=t)})}
-function saveEdit(){const patch={};['name','brand','model','specs','note'].forEach(k=>patch[k]=$('e_'+k).value);
- patch.price=$('e_price').value===''?null:+$('e_price').value;
- patch.acquiredDate=$('e_acquiredDate').value||null;saveOverride(selId,patch)}
-function select(id){selId=id;renderList();renderDetail();$('detail').classList.add('open')}
-function renderAll(){renderStats();renderLeft();renderList();renderDetail()}
-$('q').oninput=()=>{renderList();renderDetail()};
-$('sort').onchange=renderList;
-$('vList').onclick=()=>{view='list';$('vList').classList.add('on');$('vCard').classList.remove('on');renderList()};
-$('vCard').onclick=()=>{view='card';$('vCard').classList.add('on');$('vList').classList.remove('on');renderList()};
-$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify({count:items.length,items},null,1)],{type:'application/json'});
- const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='collection-export.json';a.click()};
-$('resetBtn').onclick=()=>{if(confirm('清除所有本機修改？')){localStorage.removeItem(LS);applyOverrides();renderAll()}};
-document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
- if(e.key!='ArrowDown'&&e.key!='ArrowUp')return;e.preventDefault();
- const a=filtered(),ix=a.findIndex(i=>i.id==selId);
- const nx=a[Math.min(a.length-1,Math.max(0,ix+(e.key=='ArrowDown'?1:-1)))];
- if(nx){select(nx.id);document.querySelector(`[data-id="${nx.id}"]`)?.scrollIntoView({block:'nearest'})}});
-</script></body></html>
+function applyOverrides(){
+  const o=overrides();
+  items=base.map((it,idx)=>({...it,...(o[it.id]||{}),_fig:idx+1}));
+}
+function isPending(i){return i.price==null||!i.acquiredDate}
+
+function matchesRoom(i,room){
+  if(!room) return true;
+  const hay=JSON.stringify(i).toLowerCase();
+  if(room==='wood') return /木|胡桃|黃銅|brass|wood|walnut|classic/.test(hay);
+  if(room==='limited') return /限定|限量|limited|編號|888|special/.test(hay);
+  if(room==='arch') return /rotring|staedtler|lamy|kaweco|aero|建築|製圖|鋁合金/.test(hay);
+  return true;
+}
+
+function getFiltered(){
+  const q=F.q.trim().toLowerCase();
+  let a=items.filter(i=>
+    (!F.cat||i.category===F.cat)&&
+    (!F.brand||norm(i.brand)===F.brand)&&
+    (!F.year||(i.acquiredDate||'').startsWith(F.year))&&
+    matchesRoom(i,F.room)&&
+    (!q||JSON.stringify(i).toLowerCase().includes(q))
+  );
+  const s=F.sort;
+  a.sort((x,y)=>
+    s==='high'?(y.price||0)-(x.price||0):
+    s==='low'?(x.price??1e12)-(y.price??1e12):
+    s==='new'?(y.acquiredDate||'').localeCompare(x.acquiredDate||''):
+    s==='old'?(x.acquiredDate||'9999').localeCompare(y.acquiredDate||'9999'):
+    s==='name'?x.name.localeCompare(y.name,'zh-Hant'):
+    norm(x.brand).localeCompare(norm(y.brand))||x.name.localeCompare(y.name,'zh-Hant')
+  );
+  return a;
+}
+
+function goView(v){
+  currentView=v;
+  ['Home','Archive','Detail'].forEach(k=>{
+    $('view'+k).classList.toggle('active',v===k.toLowerCase());
+    $('nav'+k).classList.toggle('active',v===k.toLowerCase());
+  });
+  window.scrollTo({top:0,behavior:'smooth'});
+  if(v==='home') renderHome();
+  if(v==='archive') renderArchive();
+  if(v==='detail') renderDetail();
+}
+function openDetail(id){
+  selId=id;
+  goView('detail');
+}
+function openCurrentDetail(){
+  if(!selId && items.length) selId=items[0].id;
+  goView('detail');
+}
+function enterRoom(room){
+  F.room=room;F.cat='';F.brand='';F.year='';F.q='';
+  $('searchInput').value='';
+  goView('archive');
+}
+function setLayout(mode){
+  archiveLayout=mode;
+  $('swGrid').classList.toggle('on',mode==='grid');
+  $('swList').classList.toggle('on',mode==='list');
+  renderArchiveBody();
+}
+
+function renderHome(){
+  const total=items.reduce((s,i)=>s+(i.price||0),0);
+  const brands=new Set(items.map(i=>norm(i.brand))).size;
+  const pens=items.filter(i=>i.category==='鋼筆').length;
+  const sortedByPrice=[...items].filter(i=>i.price!=null).sort((a,b)=>b.price-a.price);
+  const hero=sortedByPrice[0]||items[0];
+  const spreadItems=sortedByPrice.slice(1,4);
+  const woodPick=items.find(i=>matchesRoom(i,'wood'))||items[1]||hero;
+  const limPick=items.find(i=>matchesRoom(i,'limited')&&i.id!==hero.id)||hero;
+  const archPick=items.find(i=>matchesRoom(i,'arch'))||items[2]||hero;
+
+  $('viewHome').innerHTML=`
+    <div class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">Permanent Exhibition · Vol. 04</span>
+        <h1>書寫器物的靜謐收藏</h1>
+        <p>以紙本雜誌與當代藝廊的留白節奏，安放每一支鋼筆、木紋、金屬與限量編號。這裡沒有急促的清單，只有值得慢慢凝視的工藝日常。</p>
+        <div class="hero-meta">
+          <div class="hero-stat"><b>${items.length}</b><span>件典藏</span></div>
+          <div class="hero-stat"><b>${brands}</b><span>個品牌</span></div>
+          <div class="hero-stat"><b>${pens}</b><span>支鋼筆</span></div>
+          <div class="hero-stat"><b>${Math.round(total/1000).toLocaleString()}k</b><span>已填總額 NT$</span></div>
+        </div>
+        <div class="hero-cta">
+          <button class="btn-ink" onclick="F.room='';goView('archive')">瀏覽全部典藏</button>
+          <button class="btn-quiet" onclick="openDetail(${hero.id})">進入主展品專論</button>
+        </div>
+      </div>
+      <div class="hero-figure" onclick="openDetail(${hero.id})">
+        <div class="specimen-frame"><img src="${imgSrc(hero)}" alt="${esc(hero.name)}"></div>
+        <div class="fig-caption">
+          <span class="mono">${fig(hero._fig)}</span>
+          <span class="t">${esc(hero.name)}</span>
+          <span>${money(hero.price)}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <span class="eyebrow" style="margin-bottom:6px">Curated Rooms</span>
+        <h2>三大主題展間</h2>
+      </div>
+      <button class="back-link" onclick="F.room='';goView('archive')">檢視全部 ${items.length} 件 →</button>
+    </div>
+
+    <div class="rooms-grid">
+      <div class="room-card" onclick="enterRoom('wood')">
+        <span class="mono">Room 01</span>
+        <div class="room-img"><img src="${imgSrc(woodPick)}" alt=""></div>
+        <h3>木質與黃銅</h3>
+        <p>在時間裡留下手溫與包漿的天然胡桃木、經典溫潤木桿與金屬筆夾。</p>
+        <div class="room-foot"><span>${items.filter(i=>matchesRoom(i,'wood')).length} 件選品</span><span>進入展間 →</span></div>
+      </div>
+      <div class="room-card" onclick="enterRoom('limited')">
+        <span class="mono">Room 02</span>
+        <div class="room-img"><img src="${imgSrc(limPick)}" alt=""></div>
+        <h3>限量編號</h3>
+        <p>限定年份與特別版筆身，收錄值得長期典藏的稀有配色與紀念工藝。</p>
+        <div class="room-foot"><span>${items.filter(i=>matchesRoom(i,'limited')).length} 件選品</span><span>進入展間 →</span></div>
+      </div>
+      <div class="room-card" onclick="enterRoom('arch')">
+        <span class="mono">Room 03</span>
+        <div class="room-img"><img src="${imgSrc(archPick)}" alt=""></div>
+        <h3>建築線條</h3>
+        <p>源於德系與製圖美學的俐落切面、鋁合金幾何結構與精準比例。</p>
+        <div class="room-foot"><span>${items.filter(i=>matchesRoom(i,'arch')).length} 件選品</span><span>進入展間 →</span></div>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <span class="eyebrow" style="margin-bottom:6px">Selected Monographs</span>
+        <h2>策展精選</h2>
+      </div>
+    </div>
+
+    <div class="spreads">
+      ${spreadItems.map((it,ix)=>`
+        <article class="spread ${ix%2===1?'reverse':''}">
+          <div class="spread-fig" onclick="openDetail(${it.id})">
+            <div class="specimen-frame"><img src="${imgSrc(it)}" alt="${esc(it.name)}"></div>
+            <div class="fig-caption">
+              <span class="mono">${fig(it._fig)}</span>
+              <span>${esc(norm(it.brand))} · ${esc(it.category)}</span>
+            </div>
+          </div>
+          <div class="spread-copy">
+            <span class="eyebrow">${fig(it._fig)} · ${esc(norm(it.brand))}</span>
+            <h3>${esc(it.name)}</h3>
+            <div class="price">${money(it.price)}</div>
+            <p>${esc(it.specs||it.note||'細膩比例與平衡配重，展現品牌對日常書寫工具的克制詮釋。')}</p>
+            <button class="btn-quiet" onclick="openDetail(${it.id})">閱讀單品專論 →</button>
+          </div>
+        </article>
+      `).join('')}
+    </div>
+  `;
+}
+
+function renderArchive(){
+  const total=items.reduce((s,i)=>s+(i.price||0),0);
+  const brands=[...new Set(items.map(i=>norm(i.brand)))].sort();
+  const cats=[...new Set(items.map(i=>i.category))];
+  const years=[...new Set(items.map(i=>(i.acquiredDate||'').slice(0,4)).filter(Boolean))].sort().reverse();
+  $('archiveSummary').textContent=`${brands.length} 個品牌 · ${items.filter(i=>i.category==='鋼筆').length} 支鋼筆 · ${items.filter(isPending).length} 件待補 · NT$ ${total.toLocaleString()}`;
+
+  const roomLabel={wood:'展間：木質與黃銅',limited:'展間：限量編號',arch:'展間：建築線條'};
+  $('catPills').innerHTML=
+    `<button class="pill ${!F.cat&&!F.room?'on':''}" onclick="F.cat='';F.room='';renderArchive()">全部 ${items.length}</button>`+
+    cats.map(c=>`<button class="pill ${F.cat===c?'on':''}" onclick="F.cat='${esc(c)}';F.room='';renderArchive()">${esc(c)} ${items.filter(i=>i.category===c).length}</button>`).join('')+
+    (F.room?`<button class="pill on" onclick="F.room='';renderArchive()">${roomLabel[F.room]} ✕</button>`:'');
+
+  $('brandSelect').innerHTML=`<option value="">所有品牌</option>`+brands.map(b=>`<option value="${esc(b)}" ${F.brand===b?'selected':''}>${esc(b)}</option>`).join('');
+  $('yearSelect').innerHTML=`<option value="">所有年份</option>`+years.map(y=>`<option value="${y}" ${F.year===y?'selected':''}>${y}</option>`).join('');
+  $('sortSelect').value=F.sort;
+  renderArchiveBody();
+}
+
+function renderArchiveBody(){
+  const a=getFiltered();
+  $('archiveCount').textContent=`${a.length} / ${items.length}`;
+  if(!a.length){
+    $('archiveBody').innerHTML=`<div class="empty-state">目前篩選條件下沒有符合的藏品。</div>`;
+    return;
+  }
+  if(archiveLayout==='grid'){
+    $('archiveBody').innerHTML=`<div class="gallery-grid">${a.map(i=>`
+      <article class="card" onclick="openDetail(${i.id})">
+        <div class="card-frame"><img loading="lazy" src="${imgSrc(i)}" alt="${esc(i.name)}"></div>
+        <div class="card-meta">
+          <div class="card-top">
+            <span class="mono">${fig(i._fig)}</span>
+            <span class="card-price">${money(i.price)}</span>
+          </div>
+          <div class="card-title">${esc(i.name)}</div>
+          <div class="card-sub">
+            <span>${esc(norm(i.brand))} · ${esc(i.category)}</span>
+            <span>${i.acquiredDate||''}</span>
+          </div>
+        </div>
+      </article>`).join('')}</div>`;
+  } else {
+    $('archiveBody').innerHTML=`<div class="index-list">${a.map(i=>`
+      <div class="index-row" onclick="openDetail(${i.id})">
+        <span class="mono index-hide-sm">${fig(i._fig)}</span>
+        <div class="index-thumb"><img loading="lazy" src="${imgSrc(i)}" alt=""></div>
+        <div class="index-name">${esc(i.name)}</div>
+        <div class="index-muted index-hide-sm">${esc(norm(i.brand))}</div>
+        <div class="index-muted index-hide-md">${esc(i.category)}</div>
+        <div class="index-price">${money(i.price)}</div>
+      </div>`).join('')}</div>`;
+  }
+}
+
+function renderDetail(){
+  const ix=items.findIndex(x=>x.id===selId);
+  const i=items[ix>=0?ix:0];
+  if(!i) return;
+  selId=i.id;
+  const prev=items[(ix-1+items.length)%items.length];
+  const next=items[(ix+1)%items.length];
+  const related=items.filter(x=>x.id!==i.id&&(norm(x.brand)===norm(i.brand)||x.category===i.category)).slice(0,3);
+
+  $('viewDetail').innerHTML=`
+    <div class="mono-top">
+      <button class="back-link" onclick="goView('archive')">← 返回全部典藏</button>
+      <div class="pager">
+        <button class="btn-quiet" onclick="openDetail(${prev.id})">← 上一件</button>
+        <button class="btn-quiet" onclick="openDetail(${next.id})">下一件 →</button>
+      </div>
+    </div>
+    <article class="monograph">
+      <div>
+        <div class="mono-photo"><img src="${imgSrc(i)}" alt="${esc(i.name)}"></div>
+        <div class="fig-caption">
+          <span class="mono">${fig(i._fig)}</span>
+          <span>${esc(norm(i.brand))} · ${esc(i.category)}</span>
+        </div>
+      </div>
+      <div class="mono-info">
+        <span class="eyebrow">${fig(i._fig)} · ${esc(norm(i.brand))}</span>
+        <h1>${esc(i.name)}</h1>
+        <div class="mono-price">${money(i.price)}</div>
+        <dl class="kv">
+          <div class="kv-row"><dt>品牌</dt><dd>${esc(norm(i.brand))}</dd></div>
+          <div class="kv-row"><dt>種類</dt><dd>${esc(i.category)}</dd></div>
+          ${i.model?`<div class="kv-row"><dt>型號</dt><dd>${esc(i.model)}</dd></div>`:''}
+          <div class="kv-row"><dt>入手日期</dt><dd>${i.acquiredDate||'待補'}</dd></div>
+          ${i.specs?`<div class="kv-row"><dt>規格</dt><dd>${esc(i.specs)}</dd></div>`:''}
+          ${i.note?`<div class="kv-row"><dt>來源備註</dt><dd>${esc(i.note)}</dd></div>`:''}
+        </dl>
+        <span class="eyebrow" style="margin-bottom:10px">Tags</span>
+        <div class="tag-wrap">
+          ${(i.tags||[]).map(t=>`<span class="tag">#${esc(t)}<button title="移除" onclick="removeTag('${esc(t)}')">✕</button></span>`).join('')}
+        </div>
+        <div class="tag-add">
+          <input type="text" class="ctrl" id="newTagInput" placeholder="新增標籤，按 Enter 加入" onkeydown="if(event.key==='Enter')addTag()">
+          <button class="btn-quiet" onclick="addTag()">加入</button>
+        </div>
+        <details class="edit-box">
+          <summary>✎ 編輯這筆典藏紀錄（本機暫存）</summary>
+          ${[['name','名稱','text'],['brand','品牌','text'],['model','型號','text'],['price','入手價 NT$','number'],['acquiredDate','入手日期','date']].map(([k,l,t])=>`
+            <div class="field"><label>${l}</label><input type="${t}" id="e_${k}" value="${esc(i[k]??'')}"></div>
+          `).join('')}
+          <div class="field"><label>規格</label><textarea id="e_specs" rows="2">${esc(i.specs||'')}</textarea></div>
+          <div class="field"><label>備註</label><textarea id="e_note" rows="2">${esc(i.note||'')}</textarea></div>
+          <div class="field"><button class="btn-ink" onclick="saveEdit()">儲存到本機</button></div>
+        </details>
+      </div>
+    </article>
+
+    <section class="related">
+      <span class="eyebrow">Related Pieces</span>
+      <h2>同展間精選</h2>
+      <div class="related-grid">
+        ${related.map(r=>`
+          <article class="card" onclick="openDetail(${r.id})">
+            <div class="card-frame"><img loading="lazy" src="${imgSrc(r)}" alt="${esc(r.name)}"></div>
+            <div class="card-meta">
+              <div class="card-top">
+                <span class="mono">${fig(r._fig)}</span>
+                <span class="card-price">${money(r.price)}</span>
+              </div>
+              <div class="card-title">${esc(r.name)}</div>
+              <div class="card-sub"><span>${esc(norm(r.brand))} · ${esc(r.category)}</span></div>
+            </div>
+          </article>
+        `).join('')}
+      </div>
+    </section>
+  `;
+}
+
+function saveOverride(id,patch){
+  const o=overrides();
+  o[id]={...(o[id]||{}),...patch};
+  localStorage.setItem(LS,JSON.stringify(o));
+  applyOverrides();
+  if(currentView==='detail') renderDetail();
+  else if(currentView==='archive') renderArchive();
+  else renderHome();
+}
+function addTag(){
+  const v=$('newTagInput').value.trim().replace(/^#/,'');
+  if(!v) return;
+  const i=items.find(x=>x.id===selId);
+  if(!(i.tags||[]).includes(v)) saveOverride(selId,{tags:[...(i.tags||[]),v]});
+}
+function removeTag(t){
+  const i=items.find(x=>x.id===selId);
+  saveOverride(selId,{tags:(i.tags||[]).filter(x=>x!==t)});
+}
+function saveEdit(){
+  const patch={};
+  ['name','brand','model','specs','note'].forEach(k=>patch[k]=$('e_'+k).value);
+  patch.price=$('e_price').value===''?null:+$('e_price').value;
+  patch.acquiredDate=$('e_acquiredDate').value||null;
+  saveOverride(selId,patch);
+}
+
+$('searchInput').oninput=e=>{F.q=e.target.value;renderArchiveBody()};
+$('brandSelect').onchange=e=>{F.brand=e.target.value;renderArchiveBody()};
+$('yearSelect').onchange=e=>{F.year=e.target.value;renderArchiveBody()};
+$('sortSelect').onchange=e=>{F.sort=e.target.value;renderArchiveBody()};
+$('exportBtn').onclick=()=>{
+  const blob=new Blob([JSON.stringify({count:items.length,items},null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='collection-export.json';
+  a.click();
+};
+$('resetBtn').onclick=()=>{
+  if(confirm('清除所有本機暫存的編輯與標籤修改？')){
+    localStorage.removeItem(LS);
+    applyOverrides();
+    goView(currentView);
+  }
+};
+document.addEventListener('keydown',e=>{
+  if(currentView!=='detail'||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+  const ix=items.findIndex(x=>x.id===selId);
+  if(e.key==='ArrowLeft') openDetail(items[(ix-1+items.length)%items.length].id);
+  if(e.key==='ArrowRight') openDetail(items[(ix+1)%items.length].id);
+});
+
+fetch('data.json')
+  .then(r=>r.json())
+  .then(d=>{
+    base=d.items||[];
+    applyOverrides();
+    selId=items[0]?.id??null;
+    $('loading').style.display='none';
+    goView('home');
+  })
+  .catch(()=>{
+    $('loading').innerHTML='無法讀取遠端 data.json，請確認網路連線或部署至 GitHub Pages 後開啟。';
+  });
+</script>
+</body>
+</html>
