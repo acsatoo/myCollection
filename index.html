@@ -3,35 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Collection · 收藏紀錄 — 溫潤策展藝廊</title>
+<title>The Collection — 白立方當代美術館</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+TC:wght@300;400;500&family=Noto+Serif+TC:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500&family=Noto+Sans+TC:wght@300;400;500&family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  --linen:#F3EFE8;
-  --paper:#FAF8F4;
-  --stone:#EAE4D9;
-  --stone-deep:#DFD7CA;
-  --white:#FFFFFF;
-  --ink:#221F1B;
-  --ink-soft:#4A443C;
-  --muted:#786E62;
-  --clay:#8A7B6A;
-  --clay-dark:#655849;
-  --line:#D8D1C6;
-  --line-soft:#E4DED3;
-  --serif-en:"Cormorant Garamond","Noto Serif TC",serif;
-  --serif:"Noto Serif TC","Cormorant Garamond","Songti TC",serif;
-  --sans:"Noto Sans TC","Plus Jakarta Sans",-apple-system,sans-serif;
+  --wall:#FAFAFA;
+  --plinth:#FFFFFF;
+  --ink:#141414;
+  --ink-2:#4A4A4A;
+  --muted:#808080;
+  --line:#E5E5E5;
+  --line-soft:#EFEFEF;
+  --hover-bg:#F3F3F3;
+  --sans:"Inter","Noto Sans TC","Plus Jakarta Sans",-apple-system,sans-serif;
   --mono:"IBM Plex Mono","Noto Sans TC",monospace;
-  --max:1320px;
+  --max:1380px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
   margin:0;
-  background:var(--linen);
+  background:var(--wall);
   color:var(--ink);
   font-family:var(--sans);
   font-weight:400;
@@ -44,364 +38,344 @@ button,input,select,textarea{font-family:inherit;color:inherit}
 /* Header */
 .site-header{
   position:sticky;top:0;z-index:40;
-  background:rgba(243,239,232,.9);
-  backdrop-filter:blur(12px);
+  background:rgba(250,250,250,.92);
+  backdrop-filter:blur(10px);
   border-bottom:1px solid var(--line);
 }
 .header-inner{
   max-width:var(--max);margin:0 auto;
-  padding:18px 36px;
+  height:68px;padding:0 40px;
   display:flex;align-items:center;justify-content:space-between;gap:24px;
 }
 .brand{
-  display:flex;flex-direction:column;gap:2px;
-  background:none;border:0;padding:0;cursor:pointer;text-align:left;
+  background:none;border:0;padding:0;cursor:pointer;
+  display:flex;align-items:baseline;gap:14px;white-space:nowrap;
 }
 .brand-en{
-  font-family:var(--mono);font-size:10px;letter-spacing:.38em;
-  text-transform:uppercase;color:var(--clay);
+  font-family:var(--sans);font-size:13px;font-weight:500;
+  letter-spacing:.22em;text-transform:uppercase;color:var(--ink);
 }
 .brand-zh{
-  font-family:var(--serif);font-size:20px;font-weight:500;letter-spacing:.14em;
-  color:var(--ink);
+  font-size:12px;color:var(--muted);letter-spacing:.14em;font-weight:400;
 }
-.nav{display:flex;align-items:center;gap:28px}
+.nav{display:flex;align-items:center;gap:32px}
 .nav button{
-  background:none;border:0;padding:6px 0;cursor:pointer;
-  font-size:13px;letter-spacing:.16em;color:var(--muted);
-  position:relative;transition:color .2s;
+  background:none;border:0;padding:4px 0;cursor:pointer;
+  font-size:13px;letter-spacing:.08em;color:var(--muted);
+  position:relative;transition:color .2s;white-space:nowrap;
 }
 .nav button:hover{color:var(--ink)}
 .nav button.active{color:var(--ink);font-weight:500}
 .nav button.active::after{
-  content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--ink);
+  content:"";position:absolute;left:0;right:0;bottom:-22px;height:1px;background:var(--ink);
 }
-.header-actions{display:flex;align-items:center;gap:12px}
-.btn-quiet{
-  background:transparent;border:1px solid var(--line);border-radius:999px;
-  padding:7px 16px;font-size:12px;letter-spacing:.1em;color:var(--ink-soft);
-  cursor:pointer;transition:all .2s;white-space:nowrap;
+.header-actions{display:flex;align-items:center;gap:10px}
+.btn-line{
+  background:transparent;border:1px solid var(--line);
+  padding:7px 14px;font-size:12px;letter-spacing:.06em;color:var(--ink-2);
+  cursor:pointer;transition:all .18s;white-space:nowrap;
 }
-.btn-quiet:hover{border-color:var(--ink);color:var(--ink)}
-.btn-ink{
-  background:var(--ink);border:1px solid var(--ink);border-radius:999px;
-  padding:7px 18px;font-size:12px;letter-spacing:.1em;color:var(--paper);
-  cursor:pointer;transition:opacity .2s;white-space:nowrap;
+.btn-line:hover{border-color:var(--ink);color:var(--ink)}
+.btn-solid{
+  background:var(--ink);border:1px solid var(--ink);
+  padding:7px 16px;font-size:12px;letter-spacing:.06em;color:var(--plinth);
+  cursor:pointer;transition:opacity .18s;white-space:nowrap;
 }
-.btn-ink:hover{opacity:.86}
+.btn-solid:hover{opacity:.82}
 
-/* Layout shell */
-.wrap{max-width:var(--max);margin:0 auto;padding:0 36px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 40px}
 .view{display:none}
 .view.active{display:block}
-.loading-state{
-  padding:120px 24px;text-align:center;
-  font-family:var(--serif);font-size:18px;color:var(--muted);letter-spacing:.12em;
+.mono{
+  font-family:var(--mono);font-size:11px;letter-spacing:.08em;
+  color:var(--muted);text-transform:uppercase;font-variant-numeric:tabular-nums;
 }
-.mono{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--clay)}
-.eyebrow{
-  font-family:var(--mono);font-size:11px;letter-spacing:.26em;
-  text-transform:uppercase;color:var(--clay);margin-bottom:14px;display:block;
+.loading{
+  padding:140px 24px;text-align:center;
+  font-family:var(--mono);font-size:12px;letter-spacing:.14em;color:var(--muted);
 }
 
-/* Home / Exhibition */
+/* Hero — White Cube Sculpture */
 .hero{
-  display:grid;grid-template-columns:1.08fr .92fr;gap:64px;
-  align-items:center;padding:72px 0 84px;
+  display:grid;grid-template-columns:1fr 1.2fr;gap:72px;
+  align-items:center;padding:64px 0 80px;
   border-bottom:1px solid var(--line);
 }
-.hero-copy h1{
-  font-family:var(--serif);font-size:clamp(34px,4.2vw,52px);
-  font-weight:500;line-height:1.28;letter-spacing:.04em;margin:0 0 22px;
+.hero-no{
+  font-family:var(--mono);font-size:11px;letter-spacing:.18em;
+  color:var(--muted);margin-bottom:20px;display:block;
 }
-.hero-copy p{
-  font-size:15px;line-height:1.95;color:var(--ink-soft);
-  max-width:480px;margin:0 0 34px;font-weight:300;
+.hero h1{
+  font-size:clamp(28px,3.2vw,42px);font-weight:500;
+  line-height:1.22;letter-spacing:-.02em;margin:0 0 18px;
 }
-.hero-meta{
-  display:grid;grid-template-columns:repeat(4,auto);gap:32px;
-  justify-content:start;padding-top:28px;border-top:1px solid var(--line);
+.hero-sub{
+  font-size:14px;line-height:1.85;color:var(--ink-2);
+  font-weight:300;max-width:420px;margin:0 0 36px;
+}
+.hero-metrics{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:20px;
+  padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
   margin-bottom:32px;
 }
-.hero-stat b{
-  display:block;font-family:var(--serif-en);font-size:28px;font-weight:500;
-  line-height:1.1;color:var(--ink);
+.metric b{
+  display:block;font-family:var(--mono);font-size:18px;font-weight:500;
+  color:var(--ink);font-variant-numeric:tabular-nums;
 }
-.hero-stat span{
-  display:block;font-size:11px;letter-spacing:.16em;color:var(--muted);margin-top:6px;
+.metric span{
+  display:block;font-size:11px;color:var(--muted);letter-spacing:.08em;margin-top:4px;
 }
-.hero-cta{display:flex;gap:14px;flex-wrap:wrap}
-.hero-figure{cursor:pointer}
-.specimen-frame{
-  background:var(--white);
-  border:1px solid var(--line-soft);
-  padding:42px 34px;
-  aspect-ratio:4/3;
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.hero-stage{cursor:pointer}
+.plinth{
+  background:var(--plinth);border:1px solid var(--line-soft);
+  aspect-ratio:4/3;padding:44px;
   display:flex;align-items:center;justify-content:center;
-  transition:border-color .35s,transform .45s cubic-bezier(.22,1,.36,1);
+  transition:border-color .25s;
 }
-.specimen-frame img{
+.hero-stage:hover .plinth{border-color:var(--ink)}
+.plinth img{
   width:100%;height:100%;object-fit:contain;
-  transition:transform .55s cubic-bezier(.22,1,.36,1);
+  transition:transform .5s cubic-bezier(.22,1,.36,1);
 }
-.hero-figure:hover .specimen-frame,
-.card:hover .card-frame,
-.spread-fig:hover .specimen-frame{
-  border-color:var(--clay);
-}
-.hero-figure:hover .specimen-frame img,
-.card:hover .card-frame img,
-.spread-fig:hover .specimen-frame img{
-  transform:scale(1.03);
-}
-.fig-caption{
+.hero-stage:hover .plinth img{transform:scale(1.03)}
+.plaque-bar{
   display:flex;justify-content:space-between;align-items:baseline;gap:16px;
-  margin-top:12px;padding-top:10px;border-top:1px solid var(--line-soft);
-  font-size:12.5px;color:var(--muted);
+  margin-top:12px;font-size:12px;color:var(--muted);
 }
-.fig-caption .t{font-family:var(--serif);color:var(--ink);font-size:14px}
+.plaque-bar strong{color:var(--ink);font-weight:500}
 
-/* Thematic Rooms */
-.section-head{
-  display:flex;align-items:flex-end;justify-content:space-between;gap:24px;
-  margin:84px 0 36px;padding-bottom:18px;border-bottom:1px solid var(--line);
-}
-.section-head h2{
-  font-family:var(--serif);font-size:28px;font-weight:500;margin:0;letter-spacing:.08em;
-}
-.rooms-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:28px;
-}
-.room-card{
-  background:var(--paper);border:1px solid var(--line);
-  padding:28px 26px 26px;cursor:pointer;
-  display:flex;flex-direction:column;gap:18px;
-  transition:border-color .25s,transform .35s cubic-bezier(.22,1,.36,1);
-}
-.room-card:hover{border-color:var(--ink);transform:translateY(-3px)}
-.room-card .room-img{
-  background:var(--white);aspect-ratio:16/10;padding:18px;
-  display:flex;align-items:center;justify-content:center;
-  border:1px solid var(--line-soft);
-}
-.room-card .room-img img{max-height:100%;object-fit:contain}
-.room-card h3{font-family:var(--serif);font-size:21px;font-weight:500;margin:0}
-.room-card p{margin:0;font-size:13.5px;line-height:1.8;color:var(--muted);font-weight:300}
-.room-card .room-foot{
-  margin-top:auto;padding-top:14px;border-top:1px solid var(--line-soft);
-  display:flex;justify-content:space-between;align-items:center;
-  font-size:12px;color:var(--clay-dark);letter-spacing:.12em;
-}
-
-/* Staggered Editorial Spreads */
-.spreads{padding:16px 0 96px;display:flex;flex-direction:column;gap:88px}
-.spread{
-  display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center;
-}
-.spread.reverse{grid-template-columns:.9fr 1.1fr}
-.spread.reverse .spread-fig{order:2}
-.spread-fig{cursor:pointer}
-.spread-copy h3{
-  font-family:var(--serif);font-size:28px;font-weight:500;line-height:1.35;margin:0 0 14px;
-}
-.spread-copy .price{
-  font-family:var(--serif-en);font-size:22px;color:var(--clay-dark);margin-bottom:20px;
-}
-.spread-copy p{
-  font-size:14.5px;line-height:1.95;color:var(--ink-soft);margin:0 0 26px;font-weight:300;
-}
-
-/* Archive View */
-.archive-head{
-  padding:56px 0 28px;border-bottom:1px solid var(--line);
-}
-.archive-head-top{
-  display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;
-}
-.archive-head h1{
-  font-family:var(--serif);font-size:34px;font-weight:500;margin:0;letter-spacing:.08em;
-}
-.archive-summary{
-  font-size:13px;color:var(--muted);letter-spacing:.08em;
-}
+/* Filter Bar */
 .filter-bar{
-  padding:22px 0;border-bottom:1px solid var(--line);
+  padding:28px 0 22px;border-bottom:1px solid var(--line);
   display:flex;flex-direction:column;gap:16px;
 }
-.cat-pills{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.pill{
-  background:transparent;border:1px solid var(--line);border-radius:999px;
-  padding:6px 16px;font-size:12.5px;color:var(--ink-soft);cursor:pointer;
-  transition:all .2s;letter-spacing:.06em;
+.tabs-row{
+  display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
 }
-.pill:hover{border-color:var(--ink);color:var(--ink)}
-.pill.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.controls-row{
-  display:flex;gap:12px;align-items:center;flex-wrap:wrap;
+.cat-tabs{display:flex;gap:22px;flex-wrap:wrap}
+.cat-tab{
+  background:none;border:0;padding:4px 0;cursor:pointer;
+  font-size:13px;color:var(--muted);letter-spacing:.04em;
+  border-bottom:1px solid transparent;transition:all .15s;
+}
+.cat-tab:hover{color:var(--ink)}
+.cat-tab.on{color:var(--ink);font-weight:500;border-bottom-color:var(--ink)}
+.cat-tab span{font-family:var(--mono);font-size:11px;margin-left:4px;opacity:.7}
+.controls{
+  display:flex;gap:10px;align-items:center;flex-wrap:wrap;
 }
 .ctrl{
-  background:var(--paper);border:1px solid var(--line);border-radius:999px;
-  padding:8px 16px;font-size:13px;outline:none;transition:border-color .2s;
+  background:var(--plinth);border:1px solid var(--line);
+  padding:8px 12px;font-size:13px;outline:none;transition:border-color .15s;
 }
 .ctrl:focus{border-color:var(--ink)}
-.ctrl-search{flex:1;min-width:220px}
-.view-switch{
-  display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;
-  background:var(--paper);
+.ctrl-q{flex:1;min-width:220px}
+.seg{display:flex;border:1px solid var(--line);background:var(--plinth)}
+.seg button{
+  border:0;background:transparent;padding:7px 14px;font-size:12px;
+  color:var(--muted);cursor:pointer;letter-spacing:.06em;
 }
-.view-switch button{
-  border:0;background:transparent;padding:7px 16px;font-size:12.5px;
-  color:var(--muted);cursor:pointer;letter-spacing:.08em;
-}
-.view-switch button.on{background:var(--ink);color:var(--paper)}
-.archive-count{
-  font-family:var(--mono);font-size:11.5px;color:var(--clay);letter-spacing:.12em;
-}
-.gallery-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:36px 28px;
-  padding:40px 0 96px;
+.seg button.on{background:var(--ink);color:var(--plinth)}
+.count-label{font-family:var(--mono);font-size:11px;color:var(--muted)}
+
+/* Museum Plaque Grid */
+.grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:40px 28px;padding:40px 0 96px;
 }
 .card{cursor:pointer;display:flex;flex-direction:column}
-.card-frame{
-  background:var(--white);border:1px solid var(--line-soft);
-  aspect-ratio:4/3;padding:28px 24px;
+.card-plinth{
+  background:var(--plinth);border:1px solid var(--line-soft);
+  aspect-ratio:4/3;padding:30px 26px;
   display:flex;align-items:center;justify-content:center;
-  transition:border-color .3s;
+  transition:border-color .22s;
 }
-.card-frame img{
+.card:hover .card-plinth{border-color:var(--ink)}
+.card-plinth img{
   max-width:100%;max-height:100%;object-fit:contain;
   transition:transform .45s cubic-bezier(.22,1,.36,1);
 }
-.card-meta{
-  padding-top:12px;border-top:1px solid var(--line-soft);margin-top:10px;
-  display:flex;flex-direction:column;gap:5px;
+.card:hover .card-plinth img{transform:scale(1.03)}
+.card-plaque{
+  padding-top:12px;display:flex;flex-direction:column;gap:4px;
 }
-.card-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.card-title{
-  font-family:var(--serif);font-size:16px;font-weight:500;line-height:1.45;color:var(--ink);
-}
-.card-sub{
+.card-line1{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card-name{font-size:14px;font-weight:500;line-height:1.45;color:var(--ink)}
+.card-line2{
   display:flex;justify-content:space-between;align-items:baseline;gap:12px;
-  font-size:12.5px;color:var(--muted);
+  font-size:12px;color:var(--muted);
 }
-.card-price{font-family:var(--serif-en);font-size:15px;color:var(--clay-dark);white-space:nowrap}
+.card-price{
+  font-family:var(--mono);font-size:12px;color:var(--ink-2);
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+}
 
 /* Index List */
-.index-list{padding:20px 0 96px}
-.index-row{
-  display:grid;grid-template-columns:76px 96px 1fr 140px 120px 120px;
-  gap:20px;align-items:center;padding:16px 8px;
-  border-bottom:1px solid var(--line);cursor:pointer;transition:background .2s;
+.list{padding:16px 0 96px}
+.list-row{
+  display:grid;grid-template-columns:68px 88px 1fr 160px 100px 110px;
+  gap:20px;align-items:center;padding:14px 8px;
+  border-bottom:1px solid var(--line);cursor:pointer;transition:background .15s;
 }
-.index-row:hover{background:rgba(255,255,255,.45)}
-.index-thumb{
-  width:96px;height:56px;background:var(--white);border:1px solid var(--line-soft);
+.list-row:hover{background:var(--hover-bg)}
+.list-thumb{
+  width:88px;height:52px;background:var(--plinth);border:1px solid var(--line-soft);
   display:flex;align-items:center;justify-content:center;padding:4px;
 }
-.index-thumb img{max-width:100%;max-height:100%;object-fit:contain}
-.index-name{font-family:var(--serif);font-size:15.5px;font-weight:500}
-.index-muted{font-size:12.5px;color:var(--muted)}
-.index-price{font-family:var(--serif-en);font-size:16px;color:var(--ink);text-align:right}
+.list-thumb img{max-width:100%;max-height:100%;object-fit:contain}
+.list-name{font-size:14px;font-weight:500}
+.list-muted{font-size:12.5px;color:var(--muted)}
+.list-price{
+  font-family:var(--mono);font-size:12.5px;color:var(--ink);
+  text-align:right;font-variant-numeric:tabular-nums;
+}
 
-/* Monograph Detail View */
-.mono-top{
-  padding:32px 0 20px;display:flex;justify-content:space-between;align-items:center;gap:16px;
+/* Brand Index View */
+.page-head{
+  padding:56px 0 28px;border-bottom:1px solid var(--line);
 }
-.back-link{
+.page-head h1{
+  font-size:32px;font-weight:500;letter-spacing:-.02em;margin:8px 0 0;
+}
+.brands-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border-left:1px solid var(--line);margin:0 0 96px;
+}
+.brand-cell{
+  background:var(--plinth);border-right:1px solid var(--line);border-bottom:1px solid var(--line);
+  padding:28px 24px;cursor:pointer;transition:background .18s;
+  display:flex;flex-direction:column;justify-content:space-between;min-height:132px;
+}
+.brand-cell:hover{background:var(--hover-bg)}
+.brand-cell-name{font-size:15px;font-weight:500;color:var(--ink)}
+.brand-cell-meta{
+  display:flex;justify-content:space-between;align-items:baseline;
+  margin-top:24px;font-family:var(--mono);font-size:11.5px;color:var(--muted);
+}
+
+/* Stats View */
+.stats-summary{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  border-left:1px solid var(--line);border-bottom:1px solid var(--line);
+  margin-bottom:48px;
+}
+.stats-kpi{
+  background:var(--plinth);border-right:1px solid var(--line);
+  padding:32px 28px;
+}
+.stats-kpi b{
+  display:block;font-family:var(--mono);font-size:28px;font-weight:500;
+  color:var(--ink);font-variant-numeric:tabular-nums;
+}
+.stats-kpi span{
+  display:block;font-size:12px;color:var(--muted);letter-spacing:.08em;margin-top:8px;
+}
+.stats-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:32px;padding-bottom:96px;
+}
+.stats-card{
+  background:var(--plinth);border:1px solid var(--line);padding:28px;
+}
+.stats-card h3{
+  font-size:13px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;
+  margin:0 0 24px;color:var(--ink);
+}
+.bar-row{
+  display:grid;grid-template-columns:150px 1fr 48px;gap:14px;
+  align-items:center;margin-bottom:14px;font-size:13px;
+}
+.bar-row:last-child{margin-bottom:0}
+.bar-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink-2)}
+.bar-track{height:6px;background:var(--line-soft);position:relative}
+.bar-fill{height:100%;background:var(--ink)}
+.bar-val{font-family:var(--mono);font-size:11.5px;color:var(--muted);text-align:right}
+
+/* Detail View */
+.detail-top{
+  padding:28px 0 20px;display:flex;justify-content:space-between;align-items:center;
+}
+.back-btn{
   background:none;border:0;padding:0;cursor:pointer;
-  font-size:13px;color:var(--muted);letter-spacing:.12em;transition:color .2s;
+  font-size:13px;color:var(--muted);letter-spacing:.06em;
 }
-.back-link:hover{color:var(--ink)}
-.pager{display:flex;gap:10px}
-.monograph{
-  display:grid;grid-template-columns:1.12fr .88fr;gap:64px;
-  align-items:start;padding:16px 0 72px;border-bottom:1px solid var(--line);
+.back-btn:hover{color:var(--ink)}
+.detail-grid{
+  display:grid;grid-template-columns:1.18fr .82fr;gap:64px;
+  padding:12px 0 72px;border-bottom:1px solid var(--line);align-items:start;
 }
-.mono-photo{
-  background:var(--white);border:1px solid var(--line-soft);
-  padding:48px 40px;aspect-ratio:4/3;
+.detail-plinth{
+  background:var(--plinth);border:1px solid var(--line-soft);
+  aspect-ratio:4/3;padding:48px;
   display:flex;align-items:center;justify-content:center;
 }
-.mono-photo img{max-width:100%;max-height:100%;object-fit:contain}
-.mono-info h1{
-  font-family:var(--serif);font-size:clamp(26px,3vw,36px);
-  font-weight:500;line-height:1.35;margin:0 0 12px;
+.detail-plinth img{max-width:100%;max-height:100%;object-fit:contain}
+.detail-info h1{
+  font-size:clamp(24px,2.6vw,34px);font-weight:500;
+  line-height:1.3;letter-spacing:-.015em;margin:10px 0 12px;
 }
-.mono-price{
-  font-family:var(--serif-en);font-size:26px;color:var(--clay-dark);margin-bottom:28px;
+.detail-price{
+  font-family:var(--mono);font-size:20px;color:var(--ink-2);
+  margin-bottom:28px;font-variant-numeric:tabular-nums;
 }
 .kv{margin:0 0 28px;border-top:1px solid var(--line)}
 .kv-row{
-  display:grid;grid-template-columns:92px 1fr;gap:16px;
-  padding:13px 0;border-bottom:1px solid var(--line-soft);font-size:14px;line-height:1.65;
+  display:grid;grid-template-columns:88px 1fr;gap:16px;
+  padding:12px 0;border-bottom:1px solid var(--line-soft);font-size:13.5px;line-height:1.6;
 }
-.kv-row dt{color:var(--muted);font-size:12.5px;letter-spacing:.12em}
+.kv-row dt{color:var(--muted);font-size:12px;letter-spacing:.06em}
 .kv-row dd{margin:0;color:var(--ink);word-break:break-word}
-.tag-wrap{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
 .tag{
   display:inline-flex;align-items:center;gap:6px;
-  padding:4px 12px;border-radius:999px;font-size:12px;
-  background:var(--stone);color:var(--clay-dark);border:1px solid var(--line);
+  padding:4px 10px;border:1px solid var(--line);background:var(--plinth);
+  font-size:12px;color:var(--ink-2);
 }
-.tag button{
-  background:none;border:0;padding:0;cursor:pointer;font-size:11px;color:var(--muted);
-}
+.tag button{background:none;border:0;padding:0;cursor:pointer;font-size:11px;color:var(--muted)}
 .tag-add{display:flex;gap:8px;margin-bottom:24px}
 .tag-add input{flex:1}
-details.edit-box{
-  border-top:1px solid var(--line);padding-top:16px;margin-top:8px;
-}
-details.edit-box summary{
-  cursor:pointer;font-size:13px;letter-spacing:.12em;color:var(--ink-soft);
-}
+details.edit{border-top:1px solid var(--line);padding-top:16px}
+details.edit summary{cursor:pointer;font-size:12.5px;letter-spacing:.08em;color:var(--ink-2)}
 .field{margin-top:12px}
-.field label{
-  display:block;font-size:11.5px;letter-spacing:.14em;color:var(--muted);margin-bottom:5px;
-}
+.field label{display:block;font-size:11px;letter-spacing:.08em;color:var(--muted);margin-bottom:5px}
 .field input,.field textarea{
-  width:100%;padding:9px 14px;border:1px solid var(--line);border-radius:8px;
-  background:var(--paper);font-size:14px;outline:none;
+  width:100%;padding:8px 12px;border:1px solid var(--line);
+  background:var(--plinth);font-size:13.5px;outline:none;
 }
 .field input:focus,.field textarea:focus{border-color:var(--ink)}
-.related{padding:56px 0 96px}
-.related h2{
-  font-family:var(--serif);font-size:22px;font-weight:500;margin:0 0 28px;letter-spacing:.08em;
-}
+.related{padding:48px 0 96px}
+.related h2{font-size:14px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;margin:0 0 28px}
 .related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
 
-/* Footer */
-.site-footer{
-  border-top:1px solid var(--line);padding:36px 0 48px;
-  font-size:12.5px;color:var(--muted);
+.empty{grid-column:1/-1;padding:80px 16px;text-align:center;color:var(--muted);font-size:14px}
+
+footer{
+  border-top:1px solid var(--line);padding:32px 0 44px;
+  font-size:12px;color:var(--muted);
 }
 .footer-inner{
-  max-width:var(--max);margin:0 auto;padding:0 36px;
-  display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;
+  max-width:var(--max);margin:0 auto;padding:0 40px;
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 }
 
-.empty-state{
-  padding:80px 16px;text-align:center;font-family:var(--serif);
-  font-size:18px;color:var(--muted);grid-column:1/-1;
-}
-
-@media(max-width:1024px){
-  .hero,.spread,.monograph{grid-template-columns:1fr;gap:36px}
-  .spread.reverse .spread-fig{order:0}
-  .gallery-grid,.rooms-grid,.related-grid{grid-template-columns:repeat(2,1fr)}
-  .index-row{grid-template-columns:64px 80px 1fr 110px}
-  .index-hide-md{display:none}
+@media(max-width:1080px){
+  .hero,.detail-grid,.stats-grid{grid-template-columns:1fr;gap:40px}
+  .grid,.related-grid{grid-template-columns:repeat(2,1fr)}
+  .brands-grid{grid-template-columns:repeat(2,1fr)}
+  .stats-summary{grid-template-columns:repeat(2,1fr)}
+  .list-row{grid-template-columns:56px 76px 1fr 100px}
+  .hide-md{display:none}
 }
 @media(max-width:680px){
   .header-inner,.wrap,.footer-inner{padding-left:20px;padding-right:20px}
-  .header-inner{flex-wrap:wrap;gap:12px}
-  .header-actions{display:none}
+  .header-actions,.brand-zh,.hide-sm{display:none}
   .nav{gap:20px}
-  .hero{padding:40px 0 56px}
-  .hero-meta{grid-template-columns:repeat(2,1fr);gap:20px}
-  .gallery-grid,.rooms-grid,.related-grid{grid-template-columns:1fr;gap:24px}
-  .index-row{grid-template-columns:72px 1fr 96px;gap:12px}
-  .index-hide-sm{display:none}
-  .mono-photo{padding:24px}
+  .hero{padding:36px 0 48px}
+  .hero-metrics{grid-template-columns:repeat(2,1fr)}
+  .grid,.related-grid,.brands-grid,.stats-summary{grid-template-columns:1fr}
+  .list-row{grid-template-columns:68px 1fr 90px;gap:12px}
+  .bar-row{grid-template-columns:110px 1fr 40px}
+  .detail-plinth{padding:24px}
 }
 </style>
 </head>
@@ -409,44 +383,37 @@ details.edit-box summary{
 
 <header class="site-header">
   <div class="header-inner">
-    <button class="brand" onclick="goView('home')">
+    <button class="brand" onclick="go('catalog')">
       <span class="brand-en">The Collection</span>
-      <span class="brand-zh">收藏紀錄</span>
+      <span class="brand-zh">白立方典藏館</span>
     </button>
     <nav class="nav">
-      <button id="navHome" class="active" onclick="goView('home')">策展主展廳</button>
-      <button id="navArchive" onclick="goView('archive')">全部典藏</button>
-      <button id="navDetail" onclick="openCurrentDetail()">單品展間</button>
+      <button id="navCatalog" class="active" onclick="go('catalog')">展覽目錄</button>
+      <button id="navBrands" onclick="go('brands')">品牌索引</button>
+      <button id="navStats" onclick="go('stats')">典藏數據</button>
     </nav>
     <div class="header-actions">
-      <button class="btn-quiet" id="resetBtn">清除暫存</button>
-      <button class="btn-ink" id="exportBtn">匯出 JSON</button>
+      <button class="btn-line" id="resetBtn">清除暫存</button>
+      <button class="btn-solid" id="exportBtn">匯出 JSON</button>
     </div>
   </div>
 </header>
 
 <main class="wrap">
-  <div id="loading" class="loading-state">正在佈置展廳與載入 61 件典藏圖錄…</div>
+  <div id="loading" class="loading">LOADING ARCHIVE · 61 OBJECTS</div>
 
-  <!-- VIEW 1: HOME / EXHIBITION -->
-  <section id="viewHome" class="view"></section>
-
-  <!-- VIEW 2: ARCHIVE -->
-  <section id="viewArchive" class="view">
-    <div class="archive-head">
-      <span class="eyebrow">Archive · Permanent Collection</span>
-      <div class="archive-head-top">
-        <h1>全部典藏</h1>
-        <div class="archive-summary" id="archiveSummary"></div>
-      </div>
-    </div>
+  <section id="viewCatalog" class="view">
+    <div id="heroSlot"></div>
     <div class="filter-bar">
-      <div class="cat-pills" id="catPills"></div>
-      <div class="controls-row">
-        <input type="search" class="ctrl ctrl-search" id="searchInput" placeholder="搜尋品名、品牌、型號、筆尖規格或標籤…">
-        <select class="ctrl" id="brandSelect"></select>
-        <select class="ctrl" id="yearSelect"></select>
-        <select class="ctrl" id="sortSelect">
+      <div class="tabs-row">
+        <div class="cat-tabs" id="catTabs"></div>
+        <span class="count-label" id="countLabel"></span>
+      </div>
+      <div class="controls">
+        <input type="search" class="ctrl ctrl-q" id="searchQ" placeholder="搜尋品名、品牌、型號、筆尖規格或標籤">
+        <select class="ctrl" id="brandSel"></select>
+        <select class="ctrl" id="yearSel"></select>
+        <select class="ctrl" id="sortSel">
           <option value="brand">品牌排序</option>
           <option value="high">價格高 → 低</option>
           <option value="low">價格低 → 高</option>
@@ -454,24 +421,24 @@ details.edit-box summary{
           <option value="old">最早入手</option>
           <option value="name">名稱排序</option>
         </select>
-        <div class="view-switch">
-          <button id="swGrid" class="on" onclick="setLayout('grid')">展台網格</button>
-          <button id="swList" onclick="setLayout('list')">索引清單</button>
+        <div class="seg">
+          <button id="modeGrid" class="on" onclick="setMode('grid')">展台網格</button>
+          <button id="modeList" onclick="setMode('list')">索引清單</button>
         </div>
-        <span class="archive-count" id="archiveCount"></span>
       </div>
     </div>
-    <div id="archiveBody"></div>
+    <div id="catalogBody"></div>
   </section>
 
-  <!-- VIEW 3: MONOGRAPH DETAIL -->
+  <section id="viewBrands" class="view"></section>
+  <section id="viewStats" class="view"></section>
   <section id="viewDetail" class="view"></section>
 </main>
 
-<footer class="site-footer">
+<footer>
   <div class="footer-inner">
-    <span>The Collection · 收藏紀錄 — 溫潤策展雜誌版</span>
-    <span>鍵盤 ← / → 可於單品展間前後翻閱 · 編輯暫存於本機瀏覽器</span>
+    <span>THE COLLECTION — WHITE CUBE ARCHIVE</span>
+    <span>編輯與標籤暫存於本機瀏覽器 · 鍵盤 ← / → 可前後翻閱單品</span>
   </div>
 </footer>
 
@@ -598,38 +565,28 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=b=>String(b||'').replace(/^PILOT\s*百樂/i,'Pilot').trim();
 const money=n=>n==null?'價格待填':'NT$ '+Number(n).toLocaleString();
-const fig=n=>'FIG. '+String(n).padStart(2,'0');
+const no=n=>'NO. '+String(n).padStart(2,'0');
 const __IMG_MAP__={};
 (window.__IMG_PARTS__||[]).forEach(([id,p])=>{__IMG_MAP__[id]=(__IMG_MAP__[id]||'')+p});
 const imgSrc=i=>'data:image/jpeg;base64,'+(__IMG_MAP__[i.id]||'');
 
 const LS='collection-overrides-v1';
-let base=[],items=[],currentView='home',selId=null,archiveLayout='grid';
-const F={cat:'',brand:'',year:'',room:'',q:'',sort:'brand'};
+let base=[],items=[],curView='catalog',selId=null,mode='grid';
+const F={cat:'',brand:'',year:'',q:'',sort:'brand'};
 
 const overrides=()=>{try{return JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){return{}}};
 function applyOverrides(){
   const o=overrides();
-  items=base.map((it,idx)=>({...it,...(o[it.id]||{}),_fig:idx+1}));
+  items=base.map((it,idx)=>({...it,...(o[it.id]||{}),_no:idx+1}));
 }
 function isPending(i){return i.price==null||!i.acquiredDate}
 
-function matchesRoom(i,room){
-  if(!room) return true;
-  const hay=JSON.stringify(i).toLowerCase();
-  if(room==='wood') return /木|胡桃|黃銅|brass|wood|walnut|classic/.test(hay);
-  if(room==='limited') return /限定|限量|limited|編號|888|special/.test(hay);
-  if(room==='arch') return /rotring|staedtler|lamy|kaweco|aero|建築|製圖|鋁合金/.test(hay);
-  return true;
-}
-
-function getFiltered(){
+function filtered(){
   const q=F.q.trim().toLowerCase();
   let a=items.filter(i=>
     (!F.cat||i.category===F.cat)&&
     (!F.brand||norm(i.brand)===F.brand)&&
     (!F.year||(i.acquiredDate||'').startsWith(F.year))&&
-    matchesRoom(i,F.room)&&
     (!q||JSON.stringify(i).toLowerCase().includes(q))
   );
   const s=F.sort;
@@ -644,190 +601,190 @@ function getFiltered(){
   return a;
 }
 
-function goView(v){
-  currentView=v;
-  ['Home','Archive','Detail'].forEach(k=>{
+function go(v){
+  curView=v;
+  ['Catalog','Brands','Stats','Detail'].forEach(k=>{
     $('view'+k).classList.toggle('active',v===k.toLowerCase());
-    $('nav'+k).classList.toggle('active',v===k.toLowerCase());
+    const n=$('nav'+k); if(n) n.classList.toggle('active',v===k.toLowerCase());
   });
   window.scrollTo({top:0,behavior:'smooth'});
-  if(v==='home') renderHome();
-  if(v==='archive') renderArchive();
+  if(v==='catalog') renderCatalog();
+  if(v==='brands') renderBrands();
+  if(v==='stats') renderStats();
   if(v==='detail') renderDetail();
 }
-function openDetail(id){
-  selId=id;
-  goView('detail');
-}
-function openCurrentDetail(){
-  if(!selId && items.length) selId=items[0].id;
-  goView('detail');
-}
-function enterRoom(room){
-  F.room=room;F.cat='';F.brand='';F.year='';F.q='';
-  $('searchInput').value='';
-  goView('archive');
-}
-function setLayout(mode){
-  archiveLayout=mode;
-  $('swGrid').classList.toggle('on',mode==='grid');
-  $('swList').classList.toggle('on',mode==='list');
-  renderArchiveBody();
+function openDetail(id){selId=id;go('detail')}
+function filterBrand(b){F.brand=b;F.cat='';F.year='';F.q='';$('searchQ').value='';go('catalog')}
+function setMode(m){
+  mode=m;
+  $('modeGrid').classList.toggle('on',m==='grid');
+  $('modeList').classList.toggle('on',m==='list');
+  renderCatalogBody();
 }
 
-function renderHome(){
-  const total=items.reduce((s,i)=>s+(i.price||0),0);
-  const brands=new Set(items.map(i=>norm(i.brand))).size;
-  const pens=items.filter(i=>i.category==='鋼筆').length;
-  const sortedByPrice=[...items].filter(i=>i.price!=null).sort((a,b)=>b.price-a.price);
-  const hero=sortedByPrice[0]||items[0];
-  const spreadItems=sortedByPrice.slice(1,4);
-  const woodPick=items.find(i=>matchesRoom(i,'wood'))||items[1]||hero;
-  const limPick=items.find(i=>matchesRoom(i,'limited')&&i.id!==hero.id)||hero;
-  const archPick=items.find(i=>matchesRoom(i,'arch'))||items[2]||hero;
-
-  $('viewHome').innerHTML=`
-    <div class="hero">
-      <div class="hero-copy">
-        <span class="eyebrow">Permanent Exhibition · Vol. 04</span>
-        <h1>書寫器物的靜謐收藏</h1>
-        <p>以紙本雜誌與當代藝廊的留白節奏，安放每一支鋼筆、木紋、金屬與限量編號。這裡沒有急促的清單，只有值得慢慢凝視的工藝日常。</p>
-        <div class="hero-meta">
-          <div class="hero-stat"><b>${items.length}</b><span>件典藏</span></div>
-          <div class="hero-stat"><b>${brands}</b><span>個品牌</span></div>
-          <div class="hero-stat"><b>${pens}</b><span>支鋼筆</span></div>
-          <div class="hero-stat"><b>${Math.round(total/1000).toLocaleString()}k</b><span>已填總額 NT$</span></div>
-        </div>
-        <div class="hero-cta">
-          <button class="btn-ink" onclick="F.room='';goView('archive')">瀏覽全部典藏</button>
-          <button class="btn-quiet" onclick="openDetail(${hero.id})">進入主展品專論</button>
-        </div>
-      </div>
-      <div class="hero-figure" onclick="openDetail(${hero.id})">
-        <div class="specimen-frame"><img src="${imgSrc(hero)}" alt="${esc(hero.name)}"></div>
-        <div class="fig-caption">
-          <span class="mono">${fig(hero._fig)}</span>
-          <span class="t">${esc(hero.name)}</span>
-          <span>${money(hero.price)}</span>
-        </div>
-      </div>
-    </div>
-
-    <div class="section-head">
-      <div>
-        <span class="eyebrow" style="margin-bottom:6px">Curated Rooms</span>
-        <h2>三大主題展間</h2>
-      </div>
-      <button class="back-link" onclick="F.room='';goView('archive')">檢視全部 ${items.length} 件 →</button>
-    </div>
-
-    <div class="rooms-grid">
-      <div class="room-card" onclick="enterRoom('wood')">
-        <span class="mono">Room 01</span>
-        <div class="room-img"><img src="${imgSrc(woodPick)}" alt=""></div>
-        <h3>木質與黃銅</h3>
-        <p>在時間裡留下手溫與包漿的天然胡桃木、經典溫潤木桿與金屬筆夾。</p>
-        <div class="room-foot"><span>${items.filter(i=>matchesRoom(i,'wood')).length} 件選品</span><span>進入展間 →</span></div>
-      </div>
-      <div class="room-card" onclick="enterRoom('limited')">
-        <span class="mono">Room 02</span>
-        <div class="room-img"><img src="${imgSrc(limPick)}" alt=""></div>
-        <h3>限量編號</h3>
-        <p>限定年份與特別版筆身，收錄值得長期典藏的稀有配色與紀念工藝。</p>
-        <div class="room-foot"><span>${items.filter(i=>matchesRoom(i,'limited')).length} 件選品</span><span>進入展間 →</span></div>
-      </div>
-      <div class="room-card" onclick="enterRoom('arch')">
-        <span class="mono">Room 03</span>
-        <div class="room-img"><img src="${imgSrc(archPick)}" alt=""></div>
-        <h3>建築線條</h3>
-        <p>源於德系與製圖美學的俐落切面、鋁合金幾何結構與精準比例。</p>
-        <div class="room-foot"><span>${items.filter(i=>matchesRoom(i,'arch')).length} 件選品</span><span>進入展間 →</span></div>
-      </div>
-    </div>
-
-    <div class="section-head">
-      <div>
-        <span class="eyebrow" style="margin-bottom:6px">Selected Monographs</span>
-        <h2>策展精選</h2>
-      </div>
-    </div>
-
-    <div class="spreads">
-      ${spreadItems.map((it,ix)=>`
-        <article class="spread ${ix%2===1?'reverse':''}">
-          <div class="spread-fig" onclick="openDetail(${it.id})">
-            <div class="specimen-frame"><img src="${imgSrc(it)}" alt="${esc(it.name)}"></div>
-            <div class="fig-caption">
-              <span class="mono">${fig(it._fig)}</span>
-              <span>${esc(norm(it.brand))} · ${esc(it.category)}</span>
-            </div>
-          </div>
-          <div class="spread-copy">
-            <span class="eyebrow">${fig(it._fig)} · ${esc(norm(it.brand))}</span>
-            <h3>${esc(it.name)}</h3>
-            <div class="price">${money(it.price)}</div>
-            <p>${esc(it.specs||it.note||'細膩比例與平衡配重，展現品牌對日常書寫工具的克制詮釋。')}</p>
-            <button class="btn-quiet" onclick="openDetail(${it.id})">閱讀單品專論 →</button>
-          </div>
-        </article>
-      `).join('')}
-    </div>
-  `;
-}
-
-function renderArchive(){
+function renderCatalog(){
   const total=items.reduce((s,i)=>s+(i.price||0),0);
   const brands=[...new Set(items.map(i=>norm(i.brand)))].sort();
   const cats=[...new Set(items.map(i=>i.category))];
   const years=[...new Set(items.map(i=>(i.acquiredDate||'').slice(0,4)).filter(Boolean))].sort().reverse();
-  $('archiveSummary').textContent=`${brands.length} 個品牌 · ${items.filter(i=>i.category==='鋼筆').length} 支鋼筆 · ${items.filter(isPending).length} 件待補 · NT$ ${total.toLocaleString()}`;
+  const hero=[...items].filter(i=>i.price!=null).sort((a,b)=>b.price-a.price)[0]||items[0];
 
-  const roomLabel={wood:'展間：木質與黃銅',limited:'展間：限量編號',arch:'展間：建築線條'};
-  $('catPills').innerHTML=
-    `<button class="pill ${!F.cat&&!F.room?'on':''}" onclick="F.cat='';F.room='';renderArchive()">全部 ${items.length}</button>`+
-    cats.map(c=>`<button class="pill ${F.cat===c?'on':''}" onclick="F.cat='${esc(c)}';F.room='';renderArchive()">${esc(c)} ${items.filter(i=>i.category===c).length}</button>`).join('')+
-    (F.room?`<button class="pill on" onclick="F.room='';renderArchive()">${roomLabel[F.room]} ✕</button>`:'');
+  $('heroSlot').innerHTML=`
+    <div class="hero">
+      <div>
+        <span class="hero-no">${no(hero._no)} — FEATURED OBJECT</span>
+        <h1>${esc(hero.name)}</h1>
+        <p class="hero-sub">${esc(hero.specs||'當代書寫器物常設展。去除多餘裝飾，以白立方畫廊的純淨光線與精確比例，呈現每一件典藏的材質與輪廓。')}</p>
+        <div class="hero-metrics">
+          <div class="metric"><b>${items.length}</b><span>件典藏</span></div>
+          <div class="metric"><b>${brands.length}</b><span>個品牌</span></div>
+          <div class="metric"><b>${items.filter(i=>i.category==='鋼筆').length}</b><span>支鋼筆</span></div>
+          <div class="metric"><b>${Math.round(total/1000)}k</b><span>總額 NT$</span></div>
+        </div>
+        <div class="hero-btns">
+          <button class="btn-solid" onclick="openDetail(${hero.id})">檢視主展品</button>
+          <button class="btn-line" onclick="go('stats')">查看典藏數據</button>
+        </div>
+      </div>
+      <div class="hero-stage" onclick="openDetail(${hero.id})">
+        <div class="plinth"><img src="${imgSrc(hero)}" alt="${esc(hero.name)}"></div>
+        <div class="plaque-bar">
+          <span><strong>${esc(norm(hero.brand))}</strong> · ${esc(hero.category)}</span>
+          <span class="mono">${money(hero.price)}</span>
+        </div>
+      </div>
+    </div>
+  `;
 
-  $('brandSelect').innerHTML=`<option value="">所有品牌</option>`+brands.map(b=>`<option value="${esc(b)}" ${F.brand===b?'selected':''}>${esc(b)}</option>`).join('');
-  $('yearSelect').innerHTML=`<option value="">所有年份</option>`+years.map(y=>`<option value="${y}" ${F.year===y?'selected':''}>${y}</option>`).join('');
-  $('sortSelect').value=F.sort;
-  renderArchiveBody();
+  $('catTabs').innerHTML=
+    `<button class="cat-tab ${!F.cat?'on':''}" onclick="F.cat='';renderCatalog()">全部<span>${items.length}</span></button>`+
+    cats.map(c=>`<button class="cat-tab ${F.cat===c?'on':''}" onclick="F.cat='${esc(c)}';renderCatalog()">${esc(c)}<span>${items.filter(i=>i.category===c).length}</span></button>`).join('');
+  $('brandSel').innerHTML=`<option value="">全部品牌</option>`+brands.map(b=>`<option value="${esc(b)}" ${F.brand===b?'selected':''}>${esc(b)}</option>`).join('');
+  $('yearSel').innerHTML=`<option value="">全部年份</option>`+years.map(y=>`<option value="${y}" ${F.year===y?'selected':''}>${y}</option>`).join('');
+  $('sortSel').value=F.sort;
+  renderCatalogBody();
 }
 
-function renderArchiveBody(){
-  const a=getFiltered();
-  $('archiveCount').textContent=`${a.length} / ${items.length}`;
+function renderCatalogBody(){
+  const a=filtered();
+  $('countLabel').textContent=`${a.length} / ${items.length} OBJECTS`;
   if(!a.length){
-    $('archiveBody').innerHTML=`<div class="empty-state">目前篩選條件下沒有符合的藏品。</div>`;
+    $('catalogBody').innerHTML=`<div class="empty">找不到符合條件的典藏。</div>`;
     return;
   }
-  if(archiveLayout==='grid'){
-    $('archiveBody').innerHTML=`<div class="gallery-grid">${a.map(i=>`
+  if(mode==='grid'){
+    $('catalogBody').innerHTML=`<div class="grid">${a.map(i=>`
       <article class="card" onclick="openDetail(${i.id})">
-        <div class="card-frame"><img loading="lazy" src="${imgSrc(i)}" alt="${esc(i.name)}"></div>
-        <div class="card-meta">
-          <div class="card-top">
-            <span class="mono">${fig(i._fig)}</span>
+        <div class="card-plinth"><img loading="lazy" src="${imgSrc(i)}" alt="${esc(i.name)}"></div>
+        <div class="card-plaque">
+          <div class="card-line1">
+            <span class="mono">${no(i._no)}</span>
             <span class="card-price">${money(i.price)}</span>
           </div>
-          <div class="card-title">${esc(i.name)}</div>
-          <div class="card-sub">
+          <div class="card-name">${esc(i.name)}</div>
+          <div class="card-line2">
             <span>${esc(norm(i.brand))} · ${esc(i.category)}</span>
             <span>${i.acquiredDate||''}</span>
           </div>
         </div>
       </article>`).join('')}</div>`;
   } else {
-    $('archiveBody').innerHTML=`<div class="index-list">${a.map(i=>`
-      <div class="index-row" onclick="openDetail(${i.id})">
-        <span class="mono index-hide-sm">${fig(i._fig)}</span>
-        <div class="index-thumb"><img loading="lazy" src="${imgSrc(i)}" alt=""></div>
-        <div class="index-name">${esc(i.name)}</div>
-        <div class="index-muted index-hide-sm">${esc(norm(i.brand))}</div>
-        <div class="index-muted index-hide-md">${esc(i.category)}</div>
-        <div class="index-price">${money(i.price)}</div>
+    $('catalogBody').innerHTML=`<div class="list">${a.map(i=>`
+      <div class="list-row" onclick="openDetail(${i.id})">
+        <span class="mono hide-sm">${no(i._no)}</span>
+        <div class="list-thumb"><img loading="lazy" src="${imgSrc(i)}" alt=""></div>
+        <div class="list-name">${esc(i.name)}</div>
+        <div class="list-muted hide-sm">${esc(norm(i.brand))}</div>
+        <div class="list-muted hide-md">${esc(i.category)}</div>
+        <div class="list-price">${money(i.price)}</div>
       </div>`).join('')}</div>`;
   }
+}
+
+function renderBrands(){
+  const map={};
+  items.forEach(i=>{
+    const b=norm(i.brand);
+    if(!map[b]) map[b]={count:0,sum:0};
+    map[b].count++;
+    map[b].sum+=(i.price||0);
+  });
+  const list=Object.entries(map).sort((a,b)=>b[1].count-a[1].count||a[0].localeCompare(b[0]));
+  $('viewBrands').innerHTML=`
+    <div class="page-head">
+      <span class="mono">BRAND DIRECTORY · ${list.length} MAKERS</span>
+      <h1>品牌索引</h1>
+    </div>
+    <div class="brands-grid">
+      ${list.map(([b,info])=>`
+        <div class="brand-cell" onclick="filterBrand('${esc(b)}')">
+          <div class="brand-cell-name">${esc(b)}</div>
+          <div class="brand-cell-meta">
+            <span>${info.count} 件</span>
+            <span>${info.sum?money(info.sum):'—'}</span>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+function renderStats(){
+  const total=items.reduce((s,i)=>s+(i.price||0),0);
+  const priced=items.filter(i=>i.price!=null);
+  const avg=priced.length?Math.round(total/priced.length):0;
+  const maxItem=[...priced].sort((a,b)=>b.price-a.price)[0];
+
+  const brandCount={};
+  const catCount={};
+  const yearCount={};
+  items.forEach(i=>{
+    const b=norm(i.brand); brandCount[b]=(brandCount[b]||0)+1;
+    catCount[i.category]=(catCount[i.category]||0)+1;
+    const y=(i.acquiredDate||'').slice(0,4)||'未填年份';
+    yearCount[y]=(yearCount[y]||0)+1;
+  });
+
+  const topBrands=Object.entries(brandCount).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  const maxB=topBrands[0]?.[1]||1;
+  const cats=Object.entries(catCount).sort((a,b)=>b[1]-a[1]);
+  const maxC=cats[0]?.[1]||1;
+  const years=Object.entries(yearCount).sort((a,b)=>a[0].localeCompare(b[0]));
+  const maxY=Math.max(...years.map(x=>x[1]),1);
+  const tiers=[
+    ['未填價格',items.filter(i=>i.price==null).length],
+    ['NT$ 1,000 以下',items.filter(i=>i.price!=null&&i.price<1000).length],
+    ['NT$ 1,000–5,000',items.filter(i=>i.price!=null&&i.price>=1000&&i.price<5000).length],
+    ['NT$ 5,000–10,000',items.filter(i=>i.price!=null&&i.price>=5000&&i.price<10000).length],
+    ['NT$ 10,000 以上',items.filter(i=>i.price!=null&&i.price>=10000).length],
+  ];
+  const maxT=Math.max(...tiers.map(x=>x[1]),1);
+
+  const barHtml=(rows,max)=>rows.map(([k,v])=>`
+    <div class="bar-row">
+      <div class="bar-label">${esc(k)}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${Math.round(v/max*100)}%"></div></div>
+      <div class="bar-val">${v}</div>
+    </div>`).join('');
+
+  $('viewStats').innerHTML=`
+    <div class="page-head" style="border-bottom:1px solid var(--line);margin-bottom:0">
+      <span class="mono">ANALYTICS · ${items.length} OBJECTS</span>
+      <h1>典藏數據</h1>
+    </div>
+    <div class="stats-summary">
+      <div class="stats-kpi"><b>${items.length}</b><span>收藏總數</span></div>
+      <div class="stats-kpi"><b>NT$ ${total.toLocaleString()}</b><span>已填總額</span></div>
+      <div class="stats-kpi"><b>NT$ ${avg.toLocaleString()}</b><span>已填均價</span></div>
+      <div class="stats-kpi"><b>${maxItem?money(maxItem.price):'—'}</b><span>最高單品${maxItem?' · '+esc(norm(maxItem.brand)):''}</span></div>
+    </div>
+    <div class="stats-grid">
+      <div class="stats-card"><h3>品牌收藏排行 Top 10</h3>${barHtml(topBrands,maxB)}</div>
+      <div class="stats-card"><h3>種類分布</h3>${barHtml(cats,maxC)}</div>
+      <div class="stats-card"><h3>入手年份分布</h3>${barHtml(years,maxY)}</div>
+      <div class="stats-card"><h3>價格區間分布</h3>${barHtml(tiers,maxT)}</div>
+    </div>
+  `;
 }
 
 function renderDetail(){
@@ -840,70 +797,59 @@ function renderDetail(){
   const related=items.filter(x=>x.id!==i.id&&(norm(x.brand)===norm(i.brand)||x.category===i.category)).slice(0,3);
 
   $('viewDetail').innerHTML=`
-    <div class="mono-top">
-      <button class="back-link" onclick="goView('archive')">← 返回全部典藏</button>
-      <div class="pager">
-        <button class="btn-quiet" onclick="openDetail(${prev.id})">← 上一件</button>
-        <button class="btn-quiet" onclick="openDetail(${next.id})">下一件 →</button>
+    <div class="detail-top">
+      <button class="back-btn" onclick="go('catalog')">← 返回展覽目錄</button>
+      <div style="display:flex;gap:8px">
+        <button class="btn-line" onclick="openDetail(${prev.id})">← 上一件</button>
+        <button class="btn-line" onclick="openDetail(${next.id})">下一件 →</button>
       </div>
     </div>
-    <article class="monograph">
+    <article class="detail-grid">
       <div>
-        <div class="mono-photo"><img src="${imgSrc(i)}" alt="${esc(i.name)}"></div>
-        <div class="fig-caption">
-          <span class="mono">${fig(i._fig)}</span>
-          <span>${esc(norm(i.brand))} · ${esc(i.category)}</span>
-        </div>
+        <div class="detail-plinth"><img src="${imgSrc(i)}" alt="${esc(i.name)}"></div>
+        <div class="plaque-bar"><span class="mono">${no(i._no)}</span><span>${esc(norm(i.brand))} · ${esc(i.category)}</span></div>
       </div>
-      <div class="mono-info">
-        <span class="eyebrow">${fig(i._fig)} · ${esc(norm(i.brand))}</span>
+      <div class="detail-info">
+        <span class="mono">${no(i._no)} · ${esc(norm(i.brand))}</span>
         <h1>${esc(i.name)}</h1>
-        <div class="mono-price">${money(i.price)}</div>
+        <div class="detail-price">${money(i.price)}</div>
         <dl class="kv">
           <div class="kv-row"><dt>品牌</dt><dd>${esc(norm(i.brand))}</dd></div>
           <div class="kv-row"><dt>種類</dt><dd>${esc(i.category)}</dd></div>
           ${i.model?`<div class="kv-row"><dt>型號</dt><dd>${esc(i.model)}</dd></div>`:''}
           <div class="kv-row"><dt>入手日期</dt><dd>${i.acquiredDate||'待補'}</dd></div>
           ${i.specs?`<div class="kv-row"><dt>規格</dt><dd>${esc(i.specs)}</dd></div>`:''}
-          ${i.note?`<div class="kv-row"><dt>來源備註</dt><dd>${esc(i.note)}</dd></div>`:''}
+          ${i.note?`<div class="kv-row"><dt>備註</dt><dd>${esc(i.note)}</dd></div>`:''}
         </dl>
-        <span class="eyebrow" style="margin-bottom:10px">Tags</span>
-        <div class="tag-wrap">
-          ${(i.tags||[]).map(t=>`<span class="tag">#${esc(t)}<button title="移除" onclick="removeTag('${esc(t)}')">✕</button></span>`).join('')}
+        <div class="tags">
+          ${(i.tags||[]).map(t=>`<span class="tag">#${esc(t)}<button onclick="removeTag('${esc(t)}')">✕</button></span>`).join('')}
         </div>
         <div class="tag-add">
-          <input type="text" class="ctrl" id="newTagInput" placeholder="新增標籤，按 Enter 加入" onkeydown="if(event.key==='Enter')addTag()">
-          <button class="btn-quiet" onclick="addTag()">加入</button>
+          <input type="text" class="ctrl" id="newTagInput" placeholder="新增標籤，Enter 加入" onkeydown="if(event.key==='Enter')addTag()">
+          <button class="btn-line" onclick="addTag()">加入</button>
         </div>
-        <details class="edit-box">
-          <summary>✎ 編輯這筆典藏紀錄（本機暫存）</summary>
+        <details class="edit">
+          <summary>✎ 編輯紀錄（本機暫存）</summary>
           ${[['name','名稱','text'],['brand','品牌','text'],['model','型號','text'],['price','入手價 NT$','number'],['acquiredDate','入手日期','date']].map(([k,l,t])=>`
             <div class="field"><label>${l}</label><input type="${t}" id="e_${k}" value="${esc(i[k]??'')}"></div>
           `).join('')}
           <div class="field"><label>規格</label><textarea id="e_specs" rows="2">${esc(i.specs||'')}</textarea></div>
           <div class="field"><label>備註</label><textarea id="e_note" rows="2">${esc(i.note||'')}</textarea></div>
-          <div class="field"><button class="btn-ink" onclick="saveEdit()">儲存到本機</button></div>
+          <div class="field"><button class="btn-solid" onclick="saveEdit()">儲存到本機</button></div>
         </details>
       </div>
     </article>
-
     <section class="related">
-      <span class="eyebrow">Related Pieces</span>
       <h2>同展間精選</h2>
       <div class="related-grid">
         ${related.map(r=>`
           <article class="card" onclick="openDetail(${r.id})">
-            <div class="card-frame"><img loading="lazy" src="${imgSrc(r)}" alt="${esc(r.name)}"></div>
-            <div class="card-meta">
-              <div class="card-top">
-                <span class="mono">${fig(r._fig)}</span>
-                <span class="card-price">${money(r.price)}</span>
-              </div>
-              <div class="card-title">${esc(r.name)}</div>
-              <div class="card-sub"><span>${esc(norm(r.brand))} · ${esc(r.category)}</span></div>
+            <div class="card-plinth"><img loading="lazy" src="${imgSrc(r)}" alt="${esc(r.name)}"></div>
+            <div class="card-plaque">
+              <div class="card-line1"><span class="mono">${no(r._no)}</span><span class="card-price">${money(r.price)}</span></div>
+              <div class="card-name">${esc(r.name)}</div>
             </div>
-          </article>
-        `).join('')}
+          </article>`).join('')}
       </div>
     </section>
   `;
@@ -914,9 +860,7 @@ function saveOverride(id,patch){
   o[id]={...(o[id]||{}),...patch};
   localStorage.setItem(LS,JSON.stringify(o));
   applyOverrides();
-  if(currentView==='detail') renderDetail();
-  else if(currentView==='archive') renderArchive();
-  else renderHome();
+  go(curView);
 }
 function addTag(){
   const v=$('newTagInput').value.trim().replace(/^#/,'');
@@ -936,10 +880,10 @@ function saveEdit(){
   saveOverride(selId,patch);
 }
 
-$('searchInput').oninput=e=>{F.q=e.target.value;renderArchiveBody()};
-$('brandSelect').onchange=e=>{F.brand=e.target.value;renderArchiveBody()};
-$('yearSelect').onchange=e=>{F.year=e.target.value;renderArchiveBody()};
-$('sortSelect').onchange=e=>{F.sort=e.target.value;renderArchiveBody()};
+$('searchQ').oninput=e=>{F.q=e.target.value;renderCatalogBody()};
+$('brandSel').onchange=e=>{F.brand=e.target.value;renderCatalogBody()};
+$('yearSel').onchange=e=>{F.year=e.target.value;renderCatalogBody()};
+$('sortSel').onchange=e=>{F.sort=e.target.value;renderCatalogBody()};
 $('exportBtn').onclick=()=>{
   const blob=new Blob([JSON.stringify({count:items.length,items},null,2)],{type:'application/json'});
   const a=document.createElement('a');
@@ -951,11 +895,11 @@ $('resetBtn').onclick=()=>{
   if(confirm('清除所有本機暫存的編輯與標籤修改？')){
     localStorage.removeItem(LS);
     applyOverrides();
-    goView(currentView);
+    go(curView);
   }
 };
 document.addEventListener('keydown',e=>{
-  if(currentView!=='detail'||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+  if(curView!=='detail'||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
   const ix=items.findIndex(x=>x.id===selId);
   if(e.key==='ArrowLeft') openDetail(items[(ix-1+items.length)%items.length].id);
   if(e.key==='ArrowRight') openDetail(items[(ix+1)%items.length].id);
@@ -968,10 +912,10 @@ fetch('data.json')
     applyOverrides();
     selId=items[0]?.id??null;
     $('loading').style.display='none';
-    goView('home');
+    go('catalog');
   })
   .catch(()=>{
-    $('loading').innerHTML='無法讀取遠端 data.json，請確認網路連線或部署至 GitHub Pages 後開啟。';
+    $('loading').textContent='FAILED TO LOAD DATA.JSON';
   });
 </script>
 </body>
