@@ -1,5 +1,5 @@
 {
- "count": 61,
+ "count": 62,
  "items": [
   {
    "id": 1,
@@ -25,7 +25,7 @@
    "name": "JUSTUS 95 14K金 可調筆尖軟硬 鋼筆（網紋款）",
    "brand": "PILOT 百樂",
    "model": "FJ-3MR-NB",
-   "price": 7750,
+   "price": null,
    "acquiredDate": null,
    "specs": "14K金筆尖，可旋轉握位調整筆尖軟硬；筆尖 F/FM/M 可選；附原廠筆盒與 CON-70 吸墨器；定價 NT$10,000，特價 NT$7,750",
    "sourceUrl": "",
@@ -62,7 +62,7 @@
    "name": "Classic M205 2018 Olivine 橄欖石綠 鋼筆",
    "brand": "Pelikan 百利金",
    "model": "Classic M205 Olivine",
-   "price": 4000,
+   "price": null,
    "acquiredDate": null,
    "specs": "不鏽鋼尖 EF/F/M；橄欖石綠筆身；附筆盒、保證書；定價 NT$5,000，特價 NT$4,000",
    "sourceUrl": "",
@@ -1204,6 +1204,26 @@
     "鋼筆",
     "黑色",
     "金屬"
+   ]
+  },
+  {
+   "id": 62,
+   "category": "鋼筆",
+   "name": "Parker Duofold 橙色大豆",
+   "brand": "Parker 派克",
+   "model": "Duofold",
+   "price": 9789,
+   "acquiredDate": "2019-07-18",
+   "specs": "F 尖 · 橙色",
+   "sourceUrl": "",
+   "note": "淘寶",
+   "image": "images/62.jpg",
+   "tags": [
+    "Parker 派克",
+    "鋼筆",
+    "橙色",
+    "F尖",
+    "2019入手"
    ]
   }
  ]
