@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>收藏紀錄</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Noto Sans TC",sans-serif;background:#f6f4ef;color:#222}
+header{padding:20px;max-width:1200px;margin:auto}h1{margin:0 0 6px}.stats{color:#555}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}select,input{padding:9px;border:1px solid #ccc;border-radius:8px;background:#fff;font-size:15px}
+main{max-width:1200px;margin:auto;padding:0 20px 40px}h2{margin:26px 0 4px}.sub{color:#666;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.card{background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 1px 4px #0002;cursor:pointer}
+.card img{width:100%;height:180px;object-fit:contain;background:#fff;display:block}
+.body{padding:12px}.name{font-weight:700;line-height:1.35}.meta{color:#666;font-size:13px;margin-top:4px}.price{color:#9a5b00;font-weight:700;margin-top:6px}
+dialog{border:0;border-radius:14px;max-width:min(680px,92vw);padding:20px}dialog img{width:100%;max-height:55vh;object-fit:contain;background:#fff}
+button{padding:9px 16px;border:0;border-radius:8px;background:#222;color:#fff;cursor:pointer}
+</style></head><body>
+<header><h1>收藏紀錄</h1><div class="stats" id="stats">載入中…</div>
+<div class="bar">
+<select id="cat"><option value="">全部種類</option></select>
+<select id="brand"><option value="">全部品牌</option></select>
+<input id="q" placeholder="搜尋名稱／型號／規格" style="flex:1;min-width:180px">
+<select id="sort"><option value="brand">品牌排序</option><option value="new">最新入手</option><option value="old">最早入手</option><option value="high">價格高→低</option><option value="low">價格低→高</option><option value="name">名稱</option></select>
+<label style="align-self:center"><input type="checkbox" id="group" checked> 依品牌分組</label>
+</div></header>
+<main id="main"></main>
+<dialog id="dlg"><div id="detail"></div><p><button onclick="dlg.close()">關閉</button></p></dialog>
+<script src="js/images-001.js"></script>
+<script src="js/images-002.js"></script>
+<script src="js/images-003.js"></script>
+<script src="js/images-004.js"></script>
+<script src="js/images-005.js"></script>
+<script src="js/images-006.js"></script>
+<script src="js/images-007.js"></script>
+<script src="js/images-008.js"></script>
+<script src="js/images-009.js"></script>
+<script src="js/images-010.js"></script>
+<script src="js/images-011.js"></script>
+<script src="js/images-012.js"></script>
+<script src="js/images-013.js"></script>
+<script src="js/images-014.js"></script>
+<script src="js/images-015.js"></script>
+<script src="js/images-016.js"></script>
+<script src="js/images-017.js"></script>
+<script src="js/images-018.js"></script>
+<script src="js/images-019.js"></script>
+<script src="js/images-020.js"></script>
+<script src="js/images-021.js"></script>
+<script src="js/images-022.js"></script>
+<script src="js/images-023.js"></script>
+<script src="js/images-024.js"></script>
+<script src="js/images-025.js"></script>
+<script src="js/images-026.js"></script>
+<script src="js/images-027.js"></script>
+<script src="js/images-028.js"></script>
+<script src="js/images-029.js"></script>
+<script src="js/images-030.js"></script>
+<script src="js/images-031.js"></script>
+<script src="js/images-032.js"></script>
+<script src="js/images-033.js"></script>
+<script src="js/images-034.js"></script>
+<script src="js/images-035.js"></script>
+<script src="js/images-036.js"></script>
+<script src="js/images-037.js"></script>
+<script src="js/images-038.js"></script>
+<script src="js/images-039.js"></script>
+<script src="js/images-040.js"></script>
+<script src="js/images-041.js"></script>
+<script src="js/images-042.js"></script>
+<script src="js/images-043.js"></script>
+<script src="js/images-044.js"></script>
+<script src="js/images-045.js"></script>
+<script src="js/images-046.js"></script>
+<script src="js/images-047.js"></script>
+<script src="js/images-048.js"></script>
+<script src="js/images-049.js"></script>
+<script src="js/images-050.js"></script>
+<script src="js/images-051.js"></script>
+<script src="js/images-052.js"></script>
+<script src="js/images-053.js"></script>
+<script src="js/images-054.js"></script>
+<script src="js/images-055.js"></script>
+<script src="js/images-056.js"></script>
+<script src="js/images-057.js"></script>
+<script src="js/images-058.js"></script>
+<script src="js/images-059.js"></script>
+<script src="js/images-060.js"></script>
+<script src="js/images-061.js"></script>
+<script src="js/images-062.js"></script>
+<script src="js/images-063.js"></script>
+<script src="js/images-064.js"></script>
+<script src="js/images-065.js"></script>
+<script src="js/images-066.js"></script>
+<script src="js/images-067.js"></script>
+<script src="js/images-068.js"></script>
+<script src="js/images-069.js"></script>
+<script src="js/images-070.js"></script>
+<script src="js/images-071.js"></script>
+<script src="js/images-072.js"></script>
+<script src="js/images-073.js"></script>
+<script src="js/images-074.js"></script>
+<script src="js/images-075.js"></script>
+<script src="js/images-076.js"></script>
+<script src="js/images-077.js"></script>
+<script src="js/images-078.js"></script>
+<script src="js/images-079.js"></script>
+<script src="js/images-080.js"></script>
+<script src="js/images-081.js"></script>
+<script src="js/images-082.js"></script>
+<script src="js/images-083.js"></script>
+<script src="js/images-084.js"></script>
+<script src="js/images-085.js"></script>
+<script src="js/images-086.js"></script>
+<script src="js/images-087.js"></script>
+<script src="js/images-088.js"></script>
+<script src="js/images-089.js"></script>
+<script src="js/images-090.js"></script>
+<script src="js/images-091.js"></script>
+<script src="js/images-092.js"></script>
+<script src="js/images-093.js"></script>
+<script src="js/images-094.js"></script>
+<script src="js/images-095.js"></script>
+<script src="js/images-096.js"></script>
+<script src="js/images-097.js"></script>
+<script src="js/images-098.js"></script>
+<script src="js/images-099.js"></script>
+<script src="js/images-100.js"></script>
+<script src="js/images-101.js"></script>
+<script src="js/images-102.js"></script>
+<script src="js/images-103.js"></script>
+<script src="js/images-104.js"></script>
+<script src="js/images-105.js"></script>
+<script src="js/images-106.js"></script>
+<script src="js/images-107.js"></script>
+<script src="js/images-108.js"></script>
+<script src="js/images-109.js"></script>
+<script src="js/images-110.js"></script>
+<script src="js/images-111.js"></script>
+<script src="js/images-112.js"></script>
+<script src="js/images-113.js"></script>
+<script src="js/images-114.js"></script>
+<script src="js/images-115.js"></script>
+<script src="js/images-116.js"></script>
+<script src="js/images-117.js"></script>
+<script>
+let items=[];const $=id=>document.getElementById(id);
+const norm=b=>b.replace(/^PILOT\s*百樂/i,'Pilot').trim();
+const __IMG_MAP__={};(window.__IMG_PARTS__||[]).forEach(([id,p])=>{__IMG_MAP__[id]=(__IMG_MAP__[id]||'')+p});const imgSrc=i=>'data:image/jpeg;base64,'+(__IMG_MAP__[i.id]||'');
+const money=n=>n==null?'價格待填':'NT$ '+Number(n).toLocaleString();
+fetch('data.json').then(r=>r.json()).then(d=>{items=d.items;
+ [...new Set(items.map(i=>i.category))].forEach(c=>cat.add(new Option(c,c)));
+ [...new Set(items.map(i=>norm(i.brand)))].sort().forEach(b=>brand.add(new Option(b,b)));
+ render()});
+function filtered(){const q=$('q').value.toLowerCase();let a=items.filter(i=>(!cat.value||i.category==cat.value)&&(!brand.value||norm(i.brand)==brand.value)&&(!q||JSON.stringify(i).toLowerCase().includes(q)));
+ const s=sort.value;a.sort((x,y)=>s=='high'?(y.price||0)-(x.price||0):s=='low'?(x.price??1e12)-(y.price??1e12):s=='new'?(y.acquiredDate||'').localeCompare(x.acquiredDate||''):s=='old'?(x.acquiredDate||'9999').localeCompare(y.acquiredDate||'9999'):s=='name'?x.name.localeCompare(y.name,'zh-Hant'):norm(x.brand).localeCompare(norm(y.brand))||x.name.localeCompare(y.name,'zh-Hant'));return a}
+function card(i){return `<article class="card" onclick="show(${i.id})"><img loading="lazy" src="${imgSrc(i)}" alt="${i.name}"><div class="body"><div class="name">${i.name}</div><div class="meta">${norm(i.brand)} · ${i.category}${i.acquiredDate?' · '+i.acquiredDate:''}</div><div class="price">${money(i.price)}</div></div></article>`}
+function render(){const a=filtered(),total=a.reduce((s,i)=>s+(i.price||0),0);
+ stats.textContent=`共 ${a.length} 件 · ${new Set(a.map(i=>norm(i.brand))).size} 個品牌 · 已填價格總額 NT$ ${total.toLocaleString()}`;
+ if(!$('group').checked){main.innerHTML=`<div class="grid">${a.map(card).join('')}</div>`;return}
+ const g={};a.forEach(i=>(g[norm(i.brand)]??=[]).push(i));
+ main.innerHTML=Object.entries(g).sort((x,y)=>y[1].length-x[1].length||x[0].localeCompare(y[0])).map(([b,v])=>`<h2>${b}</h2><div class="sub">${v.length} 件 · ${[...new Set(v.map(i=>i.category))].join('／')} · NT$ ${v.reduce((s,i)=>s+(i.price||0),0).toLocaleString()}</div><div class="grid">${v.map(card).join('')}</div>`).join('')||'<p>沒有符合的收藏</p>'}
+function show(id){const i=items.find(x=>x.id==id);detail.innerHTML=`<img src="${imgSrc(i)}"><h2>${i.name}</h2><p>${norm(i.brand)}${i.model?' · '+i.model:''} · ${i.category}</p><p class="price">${money(i.price)}${i.acquiredDate?' · '+i.acquiredDate:''}</p><p>${i.specs||''}</p><p class="meta">${i.note||''}</p>`;dlg.showModal()}
+['cat','brand','sort','group'].forEach(id=>$(id).onchange=render);q.oninput=render;
+</script></body></html>
