@@ -12,7 +12,12 @@
    "specs": "",
    "sourceUrl": "",
    "note": "小品雅集",
-   "image": "images/1.jpg"
+   "image": "images/1.jpg",
+   "tags": [
+    "Pilot",
+    "鋼筆",
+    "2024入手"
+   ]
   },
   {
    "id": 2,
@@ -25,7 +30,11 @@
    "specs": "14K金筆尖，可旋轉握位調整筆尖軟硬；筆尖 F/FM/M 可選；附原廠筆盒與 CON-70 吸墨器；定價 NT$10,000，特價 NT$7,750",
    "sourceUrl": "",
    "note": "由網址解析歸檔，入手價/日期待填",
-   "image": "images/2.jpg"
+   "image": "images/2.jpg",
+   "tags": [
+    "Pilot",
+    "鋼筆"
+   ]
   },
   {
    "id": 3,
@@ -38,7 +47,14 @@
    "specs": "21K金長刀研筆尖 NMF，依角度變化粗細；PMMA樹脂筆身；Φ18×141mm，24g；附筆盒、吸墨器、卡水、說明書",
    "sourceUrl": "",
    "note": "NICO大大割愛賣給我的",
-   "image": "images/3.jpg"
+   "image": "images/3.jpg",
+   "tags": [
+    "Sailor 寫樂",
+    "鋼筆",
+    "銀色",
+    "樹脂",
+    "限定"
+   ]
   },
   {
    "id": 4,
@@ -51,7 +67,12 @@
    "specs": "不鏽鋼尖 EF/F/M；橄欖石綠筆身；附筆盒、保證書；定價 NT$5,000，特價 NT$4,000",
    "sourceUrl": "",
    "note": "由網址解析歸檔，入手價/日期待填",
-   "image": "images/4.jpg"
+   "image": "images/4.jpg",
+   "tags": [
+    "Pelikan 百利金",
+    "鋼筆",
+    "綠色"
+   ]
   },
   {
    "id": 5,
@@ -64,7 +85,14 @@
    "specs": "EF 尖 · 標配＋專櫃章",
    "sourceUrl": "",
    "note": "淘寶",
-   "image": "images/5.jpg"
+   "image": "images/5.jpg",
+   "tags": [
+    "Montblanc 萬寶龍",
+    "鋼筆",
+    "黑色",
+    "EF尖",
+    "2019入手"
+   ]
   },
   {
    "id": 6,
@@ -77,7 +105,14 @@
    "specs": "18K F 尖 · 編號隨機",
    "sourceUrl": "",
    "note": "淘寶 齊眉閣",
-   "image": "images/6.jpg"
+   "image": "images/6.jpg",
+   "tags": [
+    "Aurora",
+    "鋼筆",
+    "F尖",
+    "限定",
+    "2019入手"
+   ]
   },
   {
    "id": 7,
@@ -90,7 +125,14 @@
    "specs": "F 尖 · 官方標配",
    "sourceUrl": "",
    "note": "淘寶",
-   "image": "images/7.jpg"
+   "image": "images/7.jpg",
+   "tags": [
+    "Montblanc 萬寶龍",
+    "鋼筆",
+    "黑色",
+    "F尖",
+    "2019入手"
+   ]
   },
   {
    "id": 8,
@@ -103,7 +145,16 @@
    "specs": "2018 限定 · 樹脂筆身 · F 尖",
    "sourceUrl": "",
    "note": "淘寶 東東筆墨新店",
-   "image": "images/8.jpg"
+   "image": "images/8.jpg",
+   "tags": [
+    "Montblanc 萬寶龍",
+    "鋼筆",
+    "深藍",
+    "樹脂",
+    "F尖",
+    "限定",
+    "2019入手"
+   ]
   },
   {
    "id": 9,
@@ -116,7 +167,14 @@
    "specs": "深藍色 · 14K F 尖 · 未使用品（圖為深藍代表圖，型號待確認）",
    "sourceUrl": "",
    "note": "淘寶 齊眉閣",
-   "image": "images/9.jpg"
+   "image": "images/9.jpg",
+   "tags": [
+    "Montegrappa 萬特佳",
+    "鋼筆",
+    "深藍",
+    "F尖",
+    "2019入手"
+   ]
   },
   {
    "id": 10,
@@ -129,7 +187,15 @@
    "specs": "EF 尖 · 附木盒",
    "sourceUrl": "",
    "note": "淘寶",
-   "image": "images/10.jpg"
+   "image": "images/10.jpg",
+   "tags": [
+    "Graf von Faber-Castell",
+    "鋼筆",
+    "棕色",
+    "木質",
+    "EF尖",
+    "2020入手"
+   ]
   },
   {
    "id": 11,
@@ -142,7 +208,14 @@
    "specs": "14K EF 尖 · G5 禮盒裝",
    "sourceUrl": "",
    "note": "淘寶 CKPENS",
-   "image": "images/11.jpg"
+   "image": "images/11.jpg",
+   "tags": [
+    "Pelikan 百利金",
+    "鋼筆",
+    "綠色",
+    "EF尖",
+    "2019入手"
+   ]
   },
   {
    "id": 12,
@@ -155,7 +228,14 @@
    "specs": "F 尖 · 23K 鈀金尖 · 官方標配",
    "sourceUrl": "",
    "note": "淘寶",
-   "image": "images/12.jpg"
+   "image": "images/12.jpg",
+   "tags": [
+    "Visconti",
+    "鋼筆",
+    "藍色",
+    "F尖",
+    "2019入手"
+   ]
   },
   {
    "id": 13,
@@ -168,7 +248,15 @@
    "specs": "14K 金尖 · M 尖 · E107 禮盒",
    "sourceUrl": "",
    "note": "淘寶",
-   "image": "images/13.jpg"
+   "image": "images/13.jpg",
+   "tags": [
+    "Lamy",
+    "鋼筆",
+    "銀色",
+    "不鏽鋼",
+    "M尖",
+    "2019入手"
+   ]
   },
   {
    "id": 14,
@@ -181,7 +269,14 @@
    "specs": "14K 金尖 · F 尖",
    "sourceUrl": "",
    "note": "淘寶",
-   "image": "images/14.jpg"
+   "image": "images/14.jpg",
+   "tags": [
+    "Diplomat 迪波曼",
+    "鋼筆",
+    "橙色",
+    "F尖",
+    "2020入手"
+   ]
   },
   {
    "id": 15,
@@ -194,7 +289,16 @@
    "specs": "藍色 · M 尖 · 附木盒（圖為藍色犀皮漆代表圖）",
    "sourceUrl": "",
    "note": "淘寶 一航日本筆",
-   "image": "images/15.jpg"
+   "image": "images/15.jpg",
+   "tags": [
+    "Wancher",
+    "鋼筆",
+    "藍色",
+    "木質",
+    "生漆",
+    "M尖",
+    "2022入手"
+   ]
   },
   {
    "id": 16,
@@ -207,7 +311,14 @@
    "specs": "F 尖 · 附贈專屬酒杯",
    "sourceUrl": "",
    "note": "古今鋼筆 訂單 #1789，總金額 NT$9,510",
-   "image": "images/16.jpg"
+   "image": "images/16.jpg",
+   "tags": [
+    "Montegrappa 萬特佳",
+    "鋼筆",
+    "藍色",
+    "F尖",
+    "2019入手"
+   ]
   },
   {
    "id": 17,
@@ -220,7 +331,14 @@
    "specs": "Fine 尖 · 18K",
    "sourceUrl": "",
    "note": "古今鋼筆 訂單 #1540，總金額 NT$4,860",
-   "image": "images/17.jpg"
+   "image": "images/17.jpg",
+   "tags": [
+    "Waterman",
+    "鋼筆",
+    "棕色",
+    "F尖",
+    "2019入手"
+   ]
   },
   {
    "id": 18,
@@ -233,7 +351,16 @@
    "specs": "F 尖 · 附古典黑色筆夾 · 送8色卡式墨水管",
    "sourceUrl": "",
    "note": "古今鋼筆 訂單 #3442",
-   "image": "images/18.jpg"
+   "image": "images/18.jpg",
+   "tags": [
+    "Kaweco",
+    "鋼筆",
+    "墨綠",
+    "鋁合金",
+    "F尖",
+    "限定",
+    "2021入手"
+   ]
   },
   {
    "id": 19,
@@ -246,7 +373,16 @@
    "specs": "F 尖",
    "sourceUrl": "",
    "note": "古今鋼筆 訂單 #3324",
-   "image": "images/19.jpg"
+   "image": "images/19.jpg",
+   "tags": [
+    "Conklin",
+    "鋼筆",
+    "金色",
+    "木質",
+    "F尖",
+    "限定",
+    "2021入手"
+   ]
   },
   {
    "id": 20,
@@ -259,7 +395,14 @@
    "specs": "0.5mm · 金屬",
    "sourceUrl": "",
    "note": "淘寶",
-   "image": "images/20.jpg"
+   "image": "images/20.jpg",
+   "tags": [
+    "Platinum 白金",
+    "自動鉛筆",
+    "金屬",
+    "0.5mm",
+    "2021入手"
+   ]
   },
   {
    "id": 21,
@@ -272,7 +415,15 @@
    "specs": "0.5mm · 低重心金屬",
    "sourceUrl": "",
    "note": "淘寶",
-   "image": "images/21.jpg"
+   "image": "images/21.jpg",
+   "tags": [
+    "Platinum 白金",
+    "自動鉛筆",
+    "黑色",
+    "金屬",
+    "0.5mm",
+    "2021入手"
+   ]
   },
   {
    "id": 22,
@@ -285,7 +436,15 @@
    "specs": "0.7mm · 玻璃纖維",
    "sourceUrl": "",
    "note": "淘寶 CKPENS",
-   "image": "images/22.jpg"
+   "image": "images/22.jpg",
+   "tags": [
+    "Lamy",
+    "自動鉛筆",
+    "黑色",
+    "玻璃纖維",
+    "0.7mm",
+    "2019入手"
+   ]
   },
   {
    "id": 23,
@@ -298,7 +457,15 @@
    "specs": "0.5mm · 金屬筆身紫銅鍍層",
    "sourceUrl": "",
    "note": "淘寶",
-   "image": "images/23.jpg"
+   "image": "images/23.jpg",
+   "tags": [
+    "Raymay 藤井",
+    "自動鉛筆",
+    "紫銅",
+    "金屬",
+    "0.5mm",
+    "2017入手"
+   ]
   },
   {
    "id": 24,
@@ -311,7 +478,15 @@
    "specs": "0.7mm · 全金屬",
    "sourceUrl": "",
    "note": "淘寶",
-   "image": "images/24.jpg"
+   "image": "images/24.jpg",
+   "tags": [
+    "rOtring 紅環",
+    "自動鉛筆",
+    "紅色",
+    "金屬",
+    "0.7mm",
+    "2021入手"
+   ]
   },
   {
    "id": 25,
@@ -324,7 +499,15 @@
    "specs": "0.5mm · 2019東急限定",
    "sourceUrl": "",
    "note": "淘寶",
-   "image": "images/25.jpg"
+   "image": "images/25.jpg",
+   "tags": [
+    "Staedtler 施德樓",
+    "自動鉛筆",
+    "墨綠",
+    "0.5mm",
+    "限定",
+    "2021入手"
+   ]
   },
   {
    "id": 26,
@@ -337,7 +520,15 @@
    "specs": "0.5mm",
    "sourceUrl": "",
    "note": "淘寶",
-   "image": "images/26.jpg"
+   "image": "images/26.jpg",
+   "tags": [
+    "Staedtler 施德樓",
+    "自動鉛筆",
+    "黑色",
+    "0.5mm",
+    "限定",
+    "2021入手"
+   ]
   },
   {
    "id": 27,
@@ -350,7 +541,15 @@
    "specs": "0.5mm · 金屬桿伸縮筆尖",
    "sourceUrl": "",
    "note": "淘寶",
-   "image": "images/27.jpg"
+   "image": "images/27.jpg",
+   "tags": [
+    "Pentel 派通",
+    "自動鉛筆",
+    "金色",
+    "金屬",
+    "0.5mm",
+    "2021入手"
+   ]
   },
   {
    "id": 28,
@@ -363,7 +562,15 @@
    "specs": "0.5mm",
    "sourceUrl": "",
    "note": "淘寶",
-   "image": "images/28.jpg"
+   "image": "images/28.jpg",
+   "tags": [
+    "rOtring 紅環",
+    "自動鉛筆",
+    "藍色",
+    "0.5mm",
+    "限定",
+    "2021入手"
+   ]
   },
   {
    "id": 29,
@@ -376,7 +583,15 @@
    "specs": "0.5mm",
    "sourceUrl": "",
    "note": "淘寶",
-   "image": "images/29.jpg"
+   "image": "images/29.jpg",
+   "tags": [
+    "rOtring 紅環",
+    "自動鉛筆",
+    "白色",
+    "0.5mm",
+    "限定",
+    "2022入手"
+   ]
   },
   {
    "id": 30,
@@ -389,7 +604,15 @@
    "specs": "0.5mm",
    "sourceUrl": "",
    "note": "淘寶",
-   "image": "images/30.jpg"
+   "image": "images/30.jpg",
+   "tags": [
+    "Staedtler 施德樓",
+    "自動鉛筆",
+    "橘紅",
+    "0.5mm",
+    "限定",
+    "2026入手"
+   ]
   },
   {
    "id": 31,
@@ -402,7 +625,14 @@
    "specs": "0.5mm",
    "sourceUrl": "",
    "note": "淘寶",
-   "image": "images/31.jpg"
+   "image": "images/31.jpg",
+   "tags": [
+    "Uni 三菱",
+    "自動鉛筆",
+    "藍色",
+    "0.5mm",
+    "2026入手"
+   ]
   },
   {
    "id": 32,
@@ -415,7 +645,15 @@
    "specs": "0.5mm · 自轉不斷芯金屬桿",
    "sourceUrl": "",
    "note": "淘寶",
-   "image": "images/32.jpg"
+   "image": "images/32.jpg",
+   "tags": [
+    "Uni 三菱",
+    "自動鉛筆",
+    "灰色",
+    "金屬",
+    "0.5mm",
+    "2025入手"
+   ]
   },
   {
    "id": 33,
@@ -428,7 +666,13 @@
    "specs": "0.5mm · 自動出鉛自動旋轉",
    "sourceUrl": "",
    "note": "淘寶",
-   "image": "images/33.jpg"
+   "image": "images/33.jpg",
+   "tags": [
+    "Uni 三菱",
+    "自動鉛筆",
+    "0.5mm",
+    "2025入手"
+   ]
   },
   {
    "id": 34,
@@ -441,7 +685,16 @@
    "specs": "0.5mm · 黃銅筆身",
    "sourceUrl": "",
    "note": "淘寶",
-   "image": "images/34.jpg"
+   "image": "images/34.jpg",
+   "tags": [
+    "KAYOU 卡遊",
+    "自動鉛筆",
+    "金色",
+    "黃銅",
+    "鈦金屬",
+    "0.5mm",
+    "2026入手"
+   ]
   },
   {
    "id": 35,
@@ -454,7 +707,15 @@
    "specs": "0.5mm",
    "sourceUrl": "",
    "note": "蝦皮 realpik",
-   "image": "images/35.jpg"
+   "image": "images/35.jpg",
+   "tags": [
+    "Staedtler 施德樓",
+    "自動鉛筆",
+    "紫色",
+    "0.5mm",
+    "限定",
+    "2026入手"
+   ]
   },
   {
    "id": 36,
@@ -467,7 +728,14 @@
    "specs": "0.5mm",
    "sourceUrl": "",
    "note": "蝦皮 realpik",
-   "image": "images/36.jpg"
+   "image": "images/36.jpg",
+   "tags": [
+    "Staedtler 施德樓",
+    "自動鉛筆",
+    "銀色",
+    "0.5mm",
+    "2026入手"
+   ]
   },
   {
    "id": 37,
@@ -480,7 +748,12 @@
    "specs": "石墨黑",
    "sourceUrl": "",
    "note": "蝦皮 筆來筆去",
-   "image": "images/37.jpg"
+   "image": "images/37.jpg",
+   "tags": [
+    "Zebra 斑馬",
+    "自動鉛筆",
+    "黑色"
+   ]
   },
   {
    "id": 38,
@@ -493,7 +766,13 @@
    "specs": "0.5mm",
    "sourceUrl": "",
    "note": "蝦皮 筆來筆去",
-   "image": "images/38.jpg"
+   "image": "images/38.jpg",
+   "tags": [
+    "Kitera 紀寺",
+    "自動鉛筆",
+    "白色",
+    "0.5mm"
+   ]
   },
   {
    "id": 39,
@@ -506,7 +785,14 @@
    "specs": "0.5mm · 紅色銀飾",
    "sourceUrl": "",
    "note": "照片辨識補齊，入手價/日期待填",
-   "image": "images/39.jpg"
+   "image": "images/39.jpg",
+   "tags": [
+    "Staedtler 施德樓",
+    "自動鉛筆",
+    "銀色",
+    "0.5mm",
+    "限定"
+   ]
   },
   {
    "id": 40,
@@ -519,7 +805,13 @@
    "specs": "0.5mm · 深藍標準款",
    "sourceUrl": "",
    "note": "照片辨識補齊，入手價/日期待填",
-   "image": "images/40.jpg"
+   "image": "images/40.jpg",
+   "tags": [
+    "Staedtler 施德樓",
+    "自動鉛筆",
+    "深藍",
+    "0.5mm"
+   ]
   },
   {
    "id": 41,
@@ -532,7 +824,14 @@
    "specs": "0.5mm · 藍色銀飾",
    "sourceUrl": "",
    "note": "照片辨識補齊，入手價/日期待填",
-   "image": "images/41.jpg"
+   "image": "images/41.jpg",
+   "tags": [
+    "Staedtler 施德樓",
+    "自動鉛筆",
+    "藍色",
+    "0.5mm",
+    "限定"
+   ]
   },
   {
    "id": 42,
@@ -545,7 +844,13 @@
    "specs": "0.5mm · 銀色",
    "sourceUrl": "",
    "note": "照片辨識補齊，入手價/日期待填",
-   "image": "images/42.jpg"
+   "image": "images/42.jpg",
+   "tags": [
+    "Staedtler 施德樓",
+    "自動鉛筆",
+    "銀色",
+    "0.5mm"
+   ]
   },
   {
    "id": 43,
@@ -558,7 +863,14 @@
    "specs": "0.5mm · 香檳金",
    "sourceUrl": "",
    "note": "照片辨識補齊，入手價/日期待填",
-   "image": "images/43.jpg"
+   "image": "images/43.jpg",
+   "tags": [
+    "Staedtler 施德樓",
+    "自動鉛筆",
+    "香檳金",
+    "0.5mm",
+    "限定"
+   ]
   },
   {
    "id": 44,
@@ -571,7 +883,13 @@
    "specs": "0.5mm",
    "sourceUrl": "",
    "note": "照片辨識補齊，入手價/日期待填",
-   "image": "images/44.jpg"
+   "image": "images/44.jpg",
+   "tags": [
+    "OHTO",
+    "自動鉛筆",
+    "銀色",
+    "0.5mm"
+   ]
   },
   {
    "id": 45,
@@ -584,7 +902,13 @@
    "specs": "0.5mm",
    "sourceUrl": "",
    "note": "照片辨識補齊，入手價/日期待填",
-   "image": "images/45.jpg"
+   "image": "images/45.jpg",
+   "tags": [
+    "rOtring 紅環",
+    "自動鉛筆",
+    "銀色",
+    "0.5mm"
+   ]
   },
   {
    "id": 46,
@@ -597,7 +921,12 @@
    "specs": "黃色",
    "sourceUrl": "",
    "note": "照片辨識補齊，入手價/日期待填",
-   "image": "images/46.jpg"
+   "image": "images/46.jpg",
+   "tags": [
+    "Lamy",
+    "自動鉛筆",
+    "黃色"
+   ]
   },
   {
    "id": 47,
@@ -610,7 +939,13 @@
    "specs": "0.5mm",
    "sourceUrl": "",
    "note": "照片辨識補齊，入手價/日期待填",
-   "image": "images/47.jpg"
+   "image": "images/47.jpg",
+   "tags": [
+    "Kaweco",
+    "自動鉛筆",
+    "深藍",
+    "0.5mm"
+   ]
   },
   {
    "id": 48,
@@ -623,7 +958,13 @@
    "specs": "0.5mm",
    "sourceUrl": "",
    "note": "照片辨識補齊，入手價/日期待填",
-   "image": "images/48.jpg"
+   "image": "images/48.jpg",
+   "tags": [
+    "rOtring 紅環",
+    "自動鉛筆",
+    "黑色",
+    "0.5mm"
+   ]
   },
   {
    "id": 49,
@@ -636,7 +977,12 @@
    "specs": "酒紅金飾",
    "sourceUrl": "",
    "note": "照片辨識補齊，入手價/日期待填",
-   "image": "images/49.jpg"
+   "image": "images/49.jpg",
+   "tags": [
+    "Sailor 寫樂",
+    "鋼筆",
+    "酒紅"
+   ]
   },
   {
    "id": 50,
@@ -649,7 +995,13 @@
    "specs": "深藍世界地圖",
    "sourceUrl": "",
    "note": "照片辨識補齊，入手價/日期待填",
-   "image": "images/50.jpg"
+   "image": "images/50.jpg",
+   "tags": [
+    "Parker 派克",
+    "鋼筆",
+    "深藍",
+    "限定"
+   ]
   },
   {
    "id": 51,
@@ -662,7 +1014,12 @@
    "specs": "21K · 橘色",
    "sourceUrl": "",
    "note": "照片辨識補齊，入手價/日期待填",
-   "image": "images/51.jpg"
+   "image": "images/51.jpg",
+   "tags": [
+    "Sailor 寫樂",
+    "鋼筆",
+    "橙色"
+   ]
   },
   {
    "id": 52,
@@ -675,7 +1032,13 @@
    "specs": "石洗藍鋁合金",
    "sourceUrl": "",
    "note": "照片辨識補齊，入手價/日期待填",
-   "image": "images/52.jpg"
+   "image": "images/52.jpg",
+   "tags": [
+    "Kaweco",
+    "鋼筆",
+    "藍色",
+    "鋁合金"
+   ]
   },
   {
    "id": 53,
@@ -688,7 +1051,13 @@
    "specs": "銀色幾何雕紋",
    "sourceUrl": "",
    "note": "照片辨識補齊，入手價/日期待填",
-   "image": "images/53.jpg"
+   "image": "images/53.jpg",
+   "tags": [
+    "Montblanc 萬寶龍",
+    "鋼筆",
+    "銀色",
+    "金屬"
+   ]
   },
   {
    "id": 54,
@@ -701,7 +1070,12 @@
    "specs": "珊瑚粉紅",
    "sourceUrl": "",
    "note": "照片辨識補齊，入手價/日期待填",
-   "image": "images/54.jpg"
+   "image": "images/54.jpg",
+   "tags": [
+    "Montegrappa 萬特佳",
+    "鋼筆",
+    "粉紅"
+   ]
   },
   {
    "id": 55,
@@ -714,7 +1088,12 @@
    "specs": "藍綠碎紋銀飾",
    "sourceUrl": "",
    "note": "照片辨識補齊，入手價/日期待填",
-   "image": "images/55.jpg"
+   "image": "images/55.jpg",
+   "tags": [
+    "Pelikan 百利金",
+    "鋼筆",
+    "藍綠"
+   ]
   },
   {
    "id": 56,
@@ -727,7 +1106,12 @@
    "specs": "藍色大理石紋金飾",
    "sourceUrl": "",
    "note": "照片辨識補齊，入手價/日期待填",
-   "image": "images/56.jpg"
+   "image": "images/56.jpg",
+   "tags": [
+    "Leonardo",
+    "鋼筆",
+    "藍色"
+   ]
   },
   {
    "id": 57,
@@ -740,7 +1124,13 @@
    "specs": "黑色",
    "sourceUrl": "",
    "note": "照片辨識補齊，入手價/日期待填",
-   "image": "images/57.jpg"
+   "image": "images/57.jpg",
+   "tags": [
+    "Lamy",
+    "鋼筆",
+    "黑色",
+    "Makrolon"
+   ]
   },
   {
    "id": 58,
@@ -753,7 +1143,13 @@
    "specs": "硬橡膠黑金夾",
    "sourceUrl": "",
    "note": "照片辨識補齊，入手價/日期待填",
-   "image": "images/58.jpg"
+   "image": "images/58.jpg",
+   "tags": [
+    "Sailor 寫樂",
+    "鋼筆",
+    "黑色",
+    "硬橡膠"
+   ]
   },
   {
    "id": 59,
@@ -766,7 +1162,12 @@
    "specs": "紫色滴入式",
    "sourceUrl": "",
    "note": "照片辨識補齊，入手價/日期待填",
-   "image": "images/59.jpg"
+   "image": "images/59.jpg",
+   "tags": [
+    "Opus 88",
+    "鋼筆",
+    "紫色"
+   ]
   },
   {
    "id": 60,
@@ -779,7 +1180,12 @@
    "specs": "黑色三角幾何紋",
    "sourceUrl": "",
    "note": "照片辨識補齊，入手價/日期待填",
-   "image": "images/60.jpg"
+   "image": "images/60.jpg",
+   "tags": [
+    "Cross 高仕",
+    "鋼筆",
+    "黑色"
+   ]
   },
   {
    "id": 61,
@@ -792,7 +1198,13 @@
    "specs": "金屬身黑銀人字紋",
    "sourceUrl": "",
    "note": "照片辨識補齊，入手價/日期待填",
-   "image": "images/61.jpg"
+   "image": "images/61.jpg",
+   "tags": [
+    "Parker 派克",
+    "鋼筆",
+    "黑色",
+    "金屬"
+   ]
   }
  ]
 }

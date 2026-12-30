@@ -4,74 +4,90 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0d0c0a;--panel:#171511;--panel2:#1e1b16;--line:#2c2820;--gold:#c9a45c;--gold2:#e8cf96;--text:#f2ead9;--muted:#a89c86;--serif:"Noto Serif TC","Songti TC",serif;--sans:"Noto Sans TC",-apple-system,sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:var(--sans);background:radial-gradient(1200px 500px at 50% -100px,#2a2417 0%,var(--bg) 60%);color:var(--text);min-height:100vh}
-.wrap{max-width:1240px;margin:auto;padding:0 22px}
-.hero{padding:64px 0 30px;text-align:center}
-.eyebrow{letter-spacing:.55em;text-indent:.55em;color:var(--gold);font-size:12px;font-weight:500}
-.hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(40px,7vw,68px);margin:14px 0 8px;letter-spacing:.08em}
-.hero .rule{width:72px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:18px auto}
-.hero p{color:var(--muted);margin:0;font-weight:300;letter-spacing:.15em}
-.dash{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:34px 0 8px}
-.stat{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;padding:20px 18px;text-align:center}
-.stat b{font-family:var(--serif);font-size:clamp(22px,3.4vw,34px);color:var(--gold2);display:block;font-weight:700}
-.stat span{color:var(--muted);font-size:13px;letter-spacing:.2em}
-.bar{position:sticky;top:0;z-index:20;background:rgba(13,12,10,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:14px 0;margin-top:22px}
-.bar .wrap{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-select,input[type=search]{padding:11px 14px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--text);font-size:15px;font-family:var(--sans);outline:none}
-select:focus,input:focus{border-color:var(--gold)}
-input[type=search]{flex:1;min-width:170px}
-label.toggle{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:14px;cursor:pointer}
-label.toggle input{accent-color:var(--gold);width:17px;height:17px}
-main{padding:10px 0 70px}
-.brand-head{display:flex;align-items:baseline;gap:16px;margin:46px 0 18px}
-.brand-head h2{font-family:var(--serif);font-size:clamp(24px,4vw,34px);margin:0;font-weight:700;letter-spacing:.04em;white-space:nowrap}
-.brand-head .line{flex:1;height:1px;background:linear-gradient(90deg,var(--gold),transparent);opacity:.55}
-.brand-head .sub{color:var(--muted);font-size:13px;white-space:nowrap}
-.brand-head .sub b{color:var(--gold2);font-weight:500}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:18px}
-.card{background:linear-gradient(170deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;transition:transform .25s,border-color .25s,box-shadow .25s}
-.card:hover{transform:translateY(-5px);border-color:rgba(201,164,92,.65);box-shadow:0 18px 40px rgba(0,0,0,.55)}
-.card .ph{background:#f7f4ec;padding:14px}
-.card img{width:100%;height:185px;object-fit:contain;display:block}
-.body{padding:16px 18px 18px}
-.name{font-family:var(--serif);font-weight:700;font-size:17px;line-height:1.45}
-.meta{color:var(--muted);font-size:13px;margin-top:7px;line-height:1.6}
-.price{color:var(--gold2);font-weight:700;margin-top:10px;font-size:16px;letter-spacing:.03em}
-.price.none{color:var(--muted);font-weight:400;font-size:14px}
-.empty{text-align:center;color:var(--muted);padding:70px 0;font-family:var(--serif);font-size:20px}
-footer{text-align:center;color:var(--muted);padding:0 0 44px;font-size:13px;letter-spacing:.25em}
-dialog{border:1px solid var(--line);border-radius:22px;max-width:min(720px,94vw);width:100%;padding:0;background:var(--panel);color:var(--text);box-shadow:0 30px 80px rgba(0,0,0,.7)}
-dialog::backdrop{background:rgba(5,4,3,.78);backdrop-filter:blur(4px)}
-.d-ph{background:#f7f4ec;padding:22px}
-dialog img{width:100%;max-height:52vh;object-fit:contain;display:block}
-.d-body{padding:24px 28px 28px}
-.d-body h2{font-family:var(--serif);margin:0 0 8px;font-size:26px;line-height:1.4}
-.d-meta{color:var(--muted);line-height:1.8}
-.d-price{color:var(--gold2);font-size:22px;font-weight:700;margin:12px 0}
-.d-specs{line-height:1.9;color:#d8cfba}
-.d-note{color:var(--muted);font-size:14px;line-height:1.8}
-.close{margin-top:18px;padding:11px 30px;border:1px solid var(--gold);border-radius:999px;background:transparent;color:var(--gold2);cursor:pointer;font-size:15px;font-family:var(--sans)}
-.close:hover{background:var(--gold);color:#171410}
-@media(max-width:640px){.dash{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:12px}.card img{height:130px}.hero{padding-top:42px}.brand-head .sub{display:none}.body{padding:13px}.name{font-size:15px}}
+*{box-sizing:border-box}body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--text);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+header{display:flex;align-items:center;gap:22px;padding:12px 20px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#1c1913,#12100c);flex-wrap:wrap}
+header h1{font-family:var(--serif);font-size:24px;margin:0;letter-spacing:.12em;white-space:nowrap}
+header h1 small{display:block;font-size:10px;letter-spacing:.5em;color:var(--gold);font-family:var(--sans);font-weight:500}
+.stats{display:flex;gap:26px;margin-left:auto;flex-wrap:wrap}
+.stat{text-align:center}.stat b{font-family:var(--serif);color:var(--gold2);font-size:20px;display:block;line-height:1.1}.stat span{color:var(--muted);font-size:11px;letter-spacing:.18em}
+.btn{padding:8px 16px;border:1px solid var(--gold);border-radius:999px;background:transparent;color:var(--gold2);cursor:pointer;font-family:var(--sans);font-size:13px}
+.btn:hover{background:var(--gold);color:#171410}.btn.ghost{border-color:var(--line);color:var(--muted)}
+.layout{flex:1;display:grid;grid-template-columns:264px minmax(0,1fr) 392px;min-height:0}
+aside,main,section.detail{overflow-y:auto;min-height:0}
+aside{border-right:1px solid var(--line);background:var(--panel);padding:16px 14px 40px}
+section.detail{border-left:1px solid var(--line);background:var(--panel);padding:0 0 40px}
+main{padding:14px 18px 50px;background:radial-gradient(900px 400px at 50% -120px,#241e12,var(--bg) 65%)}
+h3.sec{font-size:12px;letter-spacing:.3em;color:var(--gold);margin:22px 4px 10px;font-weight:500}
+h3.sec:first-child{margin-top:2px}
+.tree{list-style:none;margin:0;padding:0}
+.tree li{padding:7px 10px;border-radius:9px;cursor:pointer;display:flex;justify-content:space-between;gap:8px;font-size:14px;color:#d8cfba}
+.tree li:hover{background:var(--panel2)}.tree li.on{background:rgba(201,164,92,.16);color:var(--gold2)}
+.tree li .n{color:var(--muted);font-size:12px}
+select,input[type=search],input[type=text],input[type=number],input[type=date],textarea{width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--text);font-family:var(--sans);font-size:14px;outline:none}
+select:focus,input:focus,textarea:focus{border-color:var(--gold)}
+.cloud{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:4px 11px;border:1px solid var(--line);border-radius:999px;font-size:12.5px;cursor:pointer;color:#d8cfba;background:var(--panel2)}
+.chip:hover{border-color:var(--gold)}.chip.on{background:var(--gold);color:#171410;border-color:var(--gold);font-weight:700}
+.chip .x{margin-left:5px;opacity:.7}
+.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+.toolbar input[type=search]{flex:1;min-width:150px;width:auto}
+.toolbar select{width:auto}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.seg button{padding:8px 16px;background:transparent;border:0;color:var(--muted);cursor:pointer;font-family:var(--sans);font-size:13.5px}
+.seg button.on{background:var(--gold);color:#171410;font-weight:700}
+.count{color:var(--muted);font-size:13px}
+.rows{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;gap:14px;align-items:center;background:linear-gradient(170deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:14px;padding:9px 14px 9px 9px;cursor:pointer}
+.row:hover{border-color:rgba(201,164,92,.6)}.row.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.row .ph{background:#f7f4ec;border-radius:9px;width:104px;height:62px;flex:none;display:flex;align-items:center;justify-content:center;padding:5px}
+.row img{max-width:100%;max-height:100%;object-fit:contain}
+.row .nm{font-family:var(--serif);font-weight:700;font-size:15.5px;line-height:1.4}
+.row .mt{color:var(--muted);font-size:12.5px;margin-top:3px}
+.row .pr{margin-left:auto;color:var(--gold2);font-weight:700;white-space:nowrap}
+.row .pr.none{color:var(--muted);font-weight:400;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:15px}
+.card{background:linear-gradient(170deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer}
+.card:hover{border-color:rgba(201,164,92,.65)}.card.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.card .ph{background:#f7f4ec;padding:12px}.card img{width:100%;height:158px;object-fit:contain;display:block}
+.card .bd{padding:13px 15px 15px}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.tags .chip{font-size:11.5px;padding:2px 9px;cursor:default}
+.d-ph{background:#f7f4ec;padding:20px}.d-ph img{width:100%;max-height:340px;object-fit:contain;display:block}
+.d-bd{padding:20px 22px}
+.d-bd h2{font-family:var(--serif);margin:0 0 6px;font-size:22px;line-height:1.45}
+.d-price{color:var(--gold2);font-size:21px;font-weight:700;margin:10px 0}
+.kv{display:grid;grid-template-columns:74px 1fr;gap:7px 12px;font-size:14px;line-height:1.6;margin:14px 0}
+.kv dt{color:var(--muted)}.kv dd{margin:0;color:#e6dcc4;word-break:break-word}
+.addtag{display:flex;gap:7px;margin-top:10px}.addtag input{flex:1}
+details.edit{margin-top:20px;border-top:1px solid var(--line);padding-top:14px}
+details.edit summary{cursor:pointer;color:var(--gold2);font-size:14px;letter-spacing:.1em}
+.f{margin-top:12px}.f label{font-size:12px;color:var(--muted);letter-spacing:.15em;display:block;margin-bottom:5px}
+.empty{color:var(--muted);text-align:center;padding:60px 10px;font-family:var(--serif);font-size:18px;line-height:1.9}
+.hint{color:var(--muted);font-size:12px;margin-top:8px;line-height:1.7}
+@media(max-width:1180px){.layout{grid-template-columns:216px minmax(0,1fr) 320px}.stats{gap:16px}}
+@media(max-width:900px){.layout{grid-template-columns:200px minmax(0,1fr)}section.detail{position:fixed;top:0;right:0;bottom:0;width:min(420px,92vw);z-index:50;transform:translateX(105%);transition:transform .3s;box-shadow:-20px 0 60px rgba(0,0,0,.6)}section.detail.open{transform:none}.d-close{display:block!important}}
+.d-close{display:none;margin:14px 18px 0}
 </style></head><body>
-<header class="hero wrap">
-<div class="eyebrow">THE COLLECTION</div>
-<h1>收藏紀錄</h1>
-<div class="rule"></div>
-<p>鋼筆 · 自動鉛筆 · 歲月與工藝</p>
-<div class="dash" id="dash"></div>
+<header>
+<h1><small>THE COLLECTION</small>收藏紀錄</h1>
+<div class="stats" id="stats"></div>
+<button class="btn ghost" id="resetBtn">清除本機修改</button>
+<button class="btn" id="exportBtn">匯出 JSON</button>
 </header>
-<div class="bar"><div class="wrap">
-<select id="cat"><option value="">全部種類</option></select>
-<select id="brand"><option value="">全部品牌</option></select>
-<input type="search" id="q" placeholder="搜尋名稱／型號／規格">
+<div class="layout">
+<aside id="left"></aside>
+<main>
+<div class="toolbar">
+<input type="search" id="q" placeholder="搜尋名稱／型號／規格／標籤">
 <select id="sort"><option value="brand">品牌排序</option><option value="new">最新入手</option><option value="old">最早入手</option><option value="high">價格高→低</option><option value="low">價格低→高</option><option value="name">名稱</option></select>
-<label class="toggle"><input type="checkbox" id="group" checked>依品牌分組</label>
-</div></div>
-<main class="wrap" id="main"><div class="empty">載入中…</div></main>
-<footer>— FIN —</footer>
-<dialog id="dlg"><div id="detail"></div></dialog>
+<div class="seg"><button id="vList" class="on">列表</button><button id="vCard">卡片</button></div>
+<span class="count" id="count"></span>
+</div>
+<div id="list"><div class="empty">載入中…</div></div>
+<p class="hint">鍵盤 ↑ ↓ 切換收藏 · 編輯與標籤修改先存在本機，匯出 JSON 後交給 Mica 同步</p>
+</main>
+<section class="detail" id="detail"></section>
+</div>
 <script src="js/images-001.js"></script>
 <script src="js/images-002.js"></script>
 <script src="js/images-003.js"></script>
@@ -190,24 +206,106 @@ dialog img{width:100%;max-height:52vh;object-fit:contain;display:block}
 <script src="js/images-116.js"></script>
 <script src="js/images-117.js"></script>
 <script>
-let items=[];const $=id=>document.getElementById(id);
-const norm=b=>b.replace(/^PILOT\s*百樂/i,'Pilot').trim();
-const __IMG_MAP__={};(window.__IMG_PARTS__||[]).forEach(([id,p])=>{__IMG_MAP__[id]=(__IMG_MAP__[id]||'')+p});const imgSrc=i=>'data:image/jpeg;base64,'+(__IMG_MAP__[i.id]||'');
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=b=>String(b||'').replace(/^PILOT\s*百樂/i,'Pilot').trim();
 const money=n=>n==null?'價格待填':'NT$ '+Number(n).toLocaleString();
-fetch('data.json').then(r=>r.json()).then(d=>{items=d.items;
- [...new Set(items.map(i=>i.category))].forEach(c=>cat.add(new Option(c,c)));
- [...new Set(items.map(i=>norm(i.brand)))].sort().forEach(b=>brand.add(new Option(b,b)));
- render()});
-function filtered(){const q=$('q').value.toLowerCase();let a=items.filter(i=>(!cat.value||i.category==cat.value)&&(!brand.value||norm(i.brand)==brand.value)&&(!q||JSON.stringify(i).toLowerCase().includes(q)));
- const s=sort.value;a.sort((x,y)=>s=='high'?(y.price||0)-(x.price||0):s=='low'?(x.price??1e12)-(y.price??1e12):s=='new'?(y.acquiredDate||'').localeCompare(x.acquiredDate||''):s=='old'?(x.acquiredDate||'9999').localeCompare(y.acquiredDate||'9999'):s=='name'?x.name.localeCompare(y.name,'zh-Hant'):norm(x.brand).localeCompare(norm(y.brand))||x.name.localeCompare(y.name,'zh-Hant'));return a}
-function card(i){return `<article class="card" onclick="show(${i.id})"><div class="ph"><img loading="lazy" src="${imgSrc(i)}" alt="${i.name}"></div><div class="body"><div class="name">${i.name}</div><div class="meta">${norm(i.brand)} · ${i.category}${i.acquiredDate?' · '+i.acquiredDate:''}</div><div class="price${i.price==null?' none':''}">${money(i.price)}</div></div></article>`}
-function render(){const a=filtered(),total=a.reduce((s,i)=>s+(i.price||0),0),pens=a.filter(i=>i.category=='鋼筆').length;
- dash.innerHTML=[[a.length,'件收藏'],[new Set(a.map(i=>norm(i.brand))).size,'個品牌'],[pens,'支鋼筆'],['NT$ '+total.toLocaleString(),'已填價格總額']].map(([v,l])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('');
- if(!a.length){main.innerHTML='<div class="empty">沒有符合的收藏</div>';return}
- if(!$('group').checked){main.innerHTML=`<div class="grid" style="margin-top:34px">${a.map(card).join('')}</div>`;return}
- const g={};a.forEach(i=>(g[norm(i.brand)]??=[]).push(i));
- main.innerHTML=Object.entries(g).sort((x,y)=>y[1].length-x[1].length||x[0].localeCompare(y[0])).map(([b,v])=>`<section><div class="brand-head"><h2>${b}</h2><div class="line"></div><div class="sub">${v.length} 件 · ${[...new Set(v.map(i=>i.category))].join('／')} · <b>NT$ ${v.reduce((s,i)=>s+(i.price||0),0).toLocaleString()}</b></div></div><div class="grid">${v.map(card).join('')}</div></section>`).join('')}
-function show(id){const i=items.find(x=>x.id==id);detail.innerHTML=`<div class="d-ph"><img src="${imgSrc(i)}"></div><div class="d-body"><h2>${i.name}</h2><div class="d-meta">${norm(i.brand)}${i.model?' · '+i.model:''} · ${i.category}${i.acquiredDate?' · 入手 '+i.acquiredDate:''}</div><div class="d-price">${money(i.price)}</div>${i.specs?`<p class="d-specs">${i.specs}</p>`:''}${i.note?`<p class="d-note">${i.note}</p>`:''}<button class="close" onclick="dlg.close()">關閉</button></div>`;dlg.showModal()}
-dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
-['cat','brand','sort','group'].forEach(id=>$(id).onchange=render);q.oninput=render;
+const __IMG_MAP__={};(window.__IMG_PARTS__||[]).forEach(([id,p])=>{__IMG_MAP__[id]=(__IMG_MAP__[id]||'')+p});
+const imgSrc=i=>'data:image/jpeg;base64,'+(__IMG_MAP__[i.id]||'');
+let base=[],items=[],selId=null,view='list';
+const F={brand:'',cat:'',price:'',year:'',pending:false,tags:new Set()};
+const LS='collection-overrides-v1';
+const overrides=()=>{try{return JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){return{}}};
+function applyOverrides(){const o=overrides();items=base.map(i=>({...i,...(o[i.id]||{})}))}
+fetch('data.json').then(r=>r.json()).then(d=>{base=d.items;applyOverrides();renderAll()});
+function pending(i){return i.price==null||!i.acquiredDate}
+function filtered(){const q=$('q').value.trim().toLowerCase();
+ let a=items.filter(i=>(!F.brand||norm(i.brand)==F.brand)&&(!F.cat||i.category==F.cat)
+  &&(!F.year||(i.acquiredDate||'').startsWith(F.year))
+  &&(!F.pending||pending(i))
+  &&(!F.price||(i.price!=null&&i.price>=+F.price.split('-')[0]&&i.price<+F.price.split('-')[1]))
+  &&[...F.tags].every(t=>(i.tags||[]).includes(t))
+  &&(!q||JSON.stringify(i).toLowerCase().includes(q)));
+ const s=$('sort').value;
+ a.sort((x,y)=>s=='high'?(y.price||0)-(x.price||0):s=='low'?(x.price??1e12)-(y.price??1e12):s=='new'?(y.acquiredDate||'').localeCompare(x.acquiredDate||''):s=='old'?(x.acquiredDate||'9999').localeCompare(y.acquiredDate||'9999'):s=='name'?x.name.localeCompare(y.name,'zh-Hant'):norm(x.brand).localeCompare(norm(y.brand))||x.name.localeCompare(y.name,'zh-Hant'));
+ return a}
+function renderStats(){const total=items.reduce((s,i)=>s+(i.price||0),0);
+ $('stats').innerHTML=[[items.length,'件收藏'],[new Set(items.map(i=>norm(i.brand))).size,'個品牌'],[items.filter(i=>i.category=='鋼筆').length,'支鋼筆'],[items.filter(pending).length,'件待補'],'NT$ '+total.toLocaleString()].map((v,ix)=>`<div class="stat"><b>${Array.isArray(v)?v[0]:v}</b><span>${Array.isArray(v)?v[1]:'已填總額'}</span></div>`).join('')}
+function renderLeft(){
+ const brands={};items.forEach(i=>brands[norm(i.brand)]=(brands[norm(i.brand)]||0)+1);
+ const cats={};items.forEach(i=>cats[i.category]=(cats[i.category]||0)+1);
+ const years=[...new Set(items.map(i=>(i.acquiredDate||'').slice(0,4)).filter(Boolean))].sort().reverse();
+ const tagCount={};items.forEach(i=>(i.tags||[]).forEach(t=>tagCount[t]=(tagCount[t]||0)+1));
+ const cloud=Object.entries(tagCount).filter(([t])=>!brands[t]&&!cats[t]).sort((a,b)=>b[1]-a[1]);
+ $('left').innerHTML=`
+ <h3 class="sec">品牌</h3><ul class="tree"><li class="${!F.brand?'on':''}" onclick="setF('brand','')">全部品牌<span class="n">${items.length}</span></li>
+ ${Object.entries(brands).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).map(([b,n])=>`<li class="${F.brand==b?'on':''}" onclick="setF('brand','${esc(b)}')">${esc(b)}<span class="n">${n}</span></li>`).join('')}</ul>
+ <h3 class="sec">種類</h3><ul class="tree"><li class="${!F.cat?'on':''}" onclick="setF('cat','')">全部種類<span class="n">${items.length}</span></li>
+ ${Object.entries(cats).map(([c,n])=>`<li class="${F.cat==c?'on':''}" onclick="setF('cat','${esc(c)}')">${esc(c)}<span class="n">${n}</span></li>`).join('')}</ul>
+ <h3 class="sec">價格區間</h3><select onchange="setF('price',this.value)">
+ ${[['','全部價格'],['0-1000','NT$ 1,000 以下'],['1000-5000','NT$ 1,000–5,000'],['5000-10000','NT$ 5,000–10,000'],['10000-999999','NT$ 10,000 以上']].map(([v,l])=>`<option value="${v}" ${F.price==v?'selected':''}>${l}</option>`).join('')}</select>
+ <h3 class="sec">入手年份</h3><select onchange="setF('year',this.value)"><option value="">全部年份</option>
+ ${years.map(y=>`<option ${F.year==y?'selected':''}>${y}</option>`).join('')}</select>
+ <h3 class="sec">待補資料</h3><ul class="tree"><li class="${F.pending?'on':''}" onclick="F.pending=!F.pending;renderAll()">價格／日期待補<span class="n">${items.filter(pending).length}</span></li></ul>
+ <h3 class="sec">標籤（多選交集）</h3><div class="cloud">
+ ${cloud.map(([t,n])=>`<span class="chip ${F.tags.has(t)?'on':''}" onclick="toggleTag('${esc(t)}')">#${esc(t)} ${n}</span>`).join('')}</div>
+ ${F.tags.size?`<p class="hint"><a href="#" style="color:var(--gold2)" onclick="F.tags.clear();renderAll();return false">清除標籤篩選</a></p>`:''}`}
+function setF(k,v){F[k]=v;renderAll()}
+function toggleTag(t){F.tags.has(t)?F.tags.delete(t):F.tags.add(t);renderAll()}
+function rowHtml(i){return `<article class="row ${i.id==selId?'sel':''}" data-id="${i.id}" onclick="select(${i.id})">
+ <div class="ph"><img loading="lazy" src="${imgSrc(i)}" alt=""></div>
+ <div><div class="nm">${esc(i.name)}</div><div class="mt">${esc(norm(i.brand))} · ${esc(i.category)}${i.acquiredDate?' · '+i.acquiredDate:''}</div>
+ <div class="tags">${(i.tags||[]).slice(2,7).map(t=>`<span class="chip">#${esc(t)}</span>`).join('')}</div></div>
+ <div class="pr${i.price==null?' none':''}">${money(i.price)}</div></article>`}
+function cardHtml(i){return `<article class="card ${i.id==selId?'sel':''}" data-id="${i.id}" onclick="select(${i.id})">
+ <div class="ph"><img loading="lazy" src="${imgSrc(i)}" alt=""></div><div class="bd">
+ <div class="nm" style="font-family:var(--serif);font-weight:700">${esc(i.name)}</div>
+ <div class="mt" style="color:var(--muted);font-size:12.5px;margin-top:4px">${esc(norm(i.brand))} · ${esc(i.category)}</div>
+ <div style="color:var(--gold2);font-weight:700;margin-top:8px">${money(i.price)}</div></div></article>`}
+function renderList(){const a=filtered();
+ $('count').textContent=a.length+' 件';
+ $('list').innerHTML=a.length?(view=='list'?`<div class="rows">${a.map(rowHtml).join('')}</div>`:`<div class="grid">${a.map(cardHtml).join('')}</div>`):'<div class="empty">沒有符合的收藏</div>';
+ if(selId&&!a.some(i=>i.id==selId)&&a.length)selId=a[0].id;
+ if(!selId&&a.length)selId=a[0].id;
+ document.querySelectorAll('[data-id]').forEach(el=>el.classList.toggle('sel',+el.dataset.id==selId))}
+function renderDetail(){const i=items.find(x=>x.id==selId);
+ if(!i){$('detail').innerHTML='<div class="empty">選一件收藏<br>看詳情</div>';return}
+ $('detail').innerHTML=`<button class="btn ghost d-close" onclick="document.getElementById('detail').classList.remove('open')">← 返回列表</button>
+ <div class="d-ph"><img src="${imgSrc(i)}" alt=""></div><div class="d-bd">
+ <h2>${esc(i.name)}</h2><div class="d-price">${money(i.price)}</div>
+ <dl class="kv"><dt>品牌</dt><dd>${esc(norm(i.brand))}</dd><dt>種類</dt><dd>${esc(i.category)}</dd>
+ ${i.model?`<dt>型號</dt><dd>${esc(i.model)}</dd>`:''}
+ <dt>入手日期</dt><dd>${i.acquiredDate||'待補'}</dd>
+ ${i.specs?`<dt>規格</dt><dd>${esc(i.specs)}</dd>`:''}
+ ${i.note?`<dt>備註</dt><dd>${esc(i.note)}</dd>`:''}</dl>
+ <h3 class="sec">標籤</h3><div class="cloud" id="dTags">
+ ${(i.tags||[]).map(t=>`<span class="chip on">#${esc(t)}<span class="x" title="移除" onclick="removeTag('${esc(t)}')">✕</span></span>`).join('')}</div>
+ <div class="addtag"><input type="text" id="newTag" placeholder="新增標籤，Enter 加入" onkeydown="if(event.key=='Enter')addTag()"><button class="btn" onclick="addTag()">加入</button></div>
+ <details class="edit"><summary>✎ 編輯欄位（本機暫存）</summary>
+ ${[['name','名稱','text'],['brand','品牌','text'],['model','型號','text'],['price','入手價 NT$','number'],['acquiredDate','入手日期','date']].map(([k,l,t])=>`<div class="f"><label>${l}</label><input type="${t}" id="e_${k}" value="${esc(i[k]??'')}"></div>`).join('')}
+ <div class="f"><label>規格</label><textarea id="e_specs" rows="3">${esc(i.specs||'')}</textarea></div>
+ <div class="f"><label>備註</label><textarea id="e_note" rows="2">${esc(i.note||'')}</textarea></div>
+ <div class="f"><button class="btn" onclick="saveEdit()">儲存到本機</button></div>
+ <p class="hint">儲存後按上方「匯出 JSON」，把檔案交給 Mica 同步回收藏紀錄。</p></details></div>`}
+function saveOverride(id,patch){const o=overrides();o[id]={...(o[id]||{}),...patch};localStorage.setItem(LS,JSON.stringify(o));applyOverrides();renderAll()}
+function addTag(){const v=$('newTag').value.trim().replace(/^#/,'');if(!v)return;const i=items.find(x=>x.id==selId);
+ if(!(i.tags||[]).includes(v))saveOverride(selId,{tags:[...(i.tags||[]),v]})}
+function removeTag(t){const i=items.find(x=>x.id==selId);saveOverride(selId,{tags:(i.tags||[]).filter(x=>x!=t)})}
+function saveEdit(){const patch={};['name','brand','model','specs','note'].forEach(k=>patch[k]=$('e_'+k).value);
+ patch.price=$('e_price').value===''?null:+$('e_price').value;
+ patch.acquiredDate=$('e_acquiredDate').value||null;saveOverride(selId,patch)}
+function select(id){selId=id;renderList();renderDetail();$('detail').classList.add('open')}
+function renderAll(){renderStats();renderLeft();renderList();renderDetail()}
+$('q').oninput=()=>{renderList();renderDetail()};
+$('sort').onchange=renderList;
+$('vList').onclick=()=>{view='list';$('vList').classList.add('on');$('vCard').classList.remove('on');renderList()};
+$('vCard').onclick=()=>{view='card';$('vCard').classList.add('on');$('vList').classList.remove('on');renderList()};
+$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify({count:items.length,items},null,1)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='collection-export.json';a.click()};
+$('resetBtn').onclick=()=>{if(confirm('清除所有本機修改？')){localStorage.removeItem(LS);applyOverrides();renderAll()}};
+document.addEventListener('keydown',e=>{if(/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
+ if(e.key!='ArrowDown'&&e.key!='ArrowUp')return;e.preventDefault();
+ const a=filtered(),ix=a.findIndex(i=>i.id==selId);
+ const nx=a[Math.min(a.length-1,Math.max(0,ix+(e.key=='ArrowDown'?1:-1)))];
+ if(nx){select(nx.id);document.querySelector(`[data-id="${nx.id}"]`)?.scrollIntoView({block:'nearest'})}});
 </script></body></html>
