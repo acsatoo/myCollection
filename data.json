@@ -1,5 +1,5 @@
 {
- "count": 62,
+ "count": 64,
  "items": [
   {
    "id": 1,
@@ -1224,6 +1224,43 @@
     "橙色",
     "F尖",
     "2019入手"
+   ]
+  },
+  {
+   "id": 63,
+   "category": "鋼筆",
+   "name": "Sheaffer Prelude Shimmer Blue",
+   "brand": "Sheaffer 西華",
+   "model": "Prelude 9135",
+   "price": null,
+   "acquiredDate": null,
+   "specs": "藍色閃粉漆鎳飾",
+   "sourceUrl": "",
+   "note": "照片辨識補齊，入手價/日期待填",
+   "image": "images/63.jpg",
+   "tags": [
+    "Sheaffer 西華",
+    "鋼筆",
+    "藍色"
+   ]
+  },
+  {
+   "id": 64,
+   "category": "鋼筆",
+   "name": "Waterman Expert 拉絲不鏽鋼 CT 早期款",
+   "brand": "Waterman",
+   "model": "Expert",
+   "price": 3990,
+   "acquiredDate": null,
+   "specs": "拉絲不鏽鋼銀飾",
+   "sourceUrl": "",
+   "note": "照片辨識補齊，入手價/日期待填\n小品雅集現場購買",
+   "image": "images/64.jpg",
+   "tags": [
+    "Waterman",
+    "鋼筆",
+    "銀色",
+    "金屬"
    ]
   }
  ]
